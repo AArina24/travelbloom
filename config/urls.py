@@ -9,8 +9,8 @@ from agency.views import BookingViewSet, DestinationViewSet, RegistrationAPIView
 
 router = DefaultRouter()
 router.register("destinations", DestinationViewSet)
-router.register("tours", TourViewSet)
-router.register("bookings", BookingViewSet)
+router.register("tours", TourViewSet, basename="tour")
+router.register("bookings", BookingViewSet, basename="booking")
 
 urlpatterns = [
     path("", include("agency.urls")),
