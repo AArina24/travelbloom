@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block content %}
+<div id="content-main">
+  <p><a class="button" href="{{ report_url }}">Сформировать отчёт XLSX</a></p>
+  {% if app_list %}
+    {% for app in app_list %}
+      <div class="app-{{ app.app_label }} module">
+        <table><caption><a href="{{ app.app_url }}" class="section">{{ app.name }}</a></caption>
+        {% for model in app.models %}<tr class="model-{{ model.object_name|lower }}"><th scope="row"><a href="{{ model.admin_url }}">{{ model.name }}</a></th><td><a href="{{ model.add_url }}" class="addlink">Добавить</a></td><td><a href="{{ model.admin_url }}" class="changelink">Изменить</a></td></tr>{% endfor %}
+        </table>
+      </div>
+    {% endfor %}
+  {% else %}<p>{% translate "You don't have permission to view or edit anything." %}</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<div id="content-main">
+  <h1>Экспорт данных в XLSX</h1>
+  <p>Выберите таблицу, затем отметьте столбцы, которые нужно включить в отчёт.</p>
+  {% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+  <form method="get" style="margin:1rem 0">
+    <label for="model">Таблица</label>
+    <select id="model" name="model" onchange="this.form.submit()">
+      {% for key, option in models.items %}<option value="{{ key }}" {% if selected_model == key %}selected{% endif %}>{{ option.0 }}</option>{% endfor %}
+    </select>
+  </form>
+  <form method="post">{% csrf_token %}<input type="hidden" name="model" value="{{ selected_model }}"><input type="hidden" name="export" value="1">
+    <fieldset style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem;padding:1rem;margin:1rem 0">
+      {% for field in fields %}<label><input type="checkbox" name="fields" value="{{ field.name }}" checked> {{ field.verbose_name|capfirst }}</label>{% endfor %}
+    </fieldset>
+    <button type="submit" class="default">Скачать XLSX</button>
+  </form>
+</div>
+{% endblock %}
