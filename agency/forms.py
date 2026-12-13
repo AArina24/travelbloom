@@ -1,0 +1,26 @@
+from django import forms
+from django.contrib.auth import get_user_model
+from django.contrib.auth.forms import UserCreationForm
+from .models import Booking, Tour
+
+User = get_user_model()
+
+
+class RegistrationForm(UserCreationForm):
+    email = forms.EmailField(required=True, label="Электронная почта")
+
+    class Meta(UserCreationForm.Meta):
+        model = User
+        fields = ("username", "email")
+
+
+class BookingForm(forms.ModelForm):
+    class Meta:
+        model = Booking
+        fields = ("tour", "travelers")
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["tour"].queryset = Tour.objects.select_related("destination").order_by("start_date")
+        self.fields["tour"].label = "Выберите тур"
+        self.fields["travelers"].label = "Туристы"
