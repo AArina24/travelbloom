@@ -1,0 +1,93 @@
+/* Match the admin interface to the public TravelBloom palette. */
+:root, html[data-theme="light"] {
+  --primary: #b52e6b;
+  --secondary: #982054;
+  --accent: #ffe4ef;
+  --primary-fg: #fff;
+  --header-bg: #a52c63;
+  --header-color: #fff4f9;
+  --header-link-color: #fff;
+  --breadcrumbs-bg: #b52e6b;
+  --link-fg: #9c285a;
+  --link-hover-color: #761b43;
+  --button-bg: #b52e6b;
+  --button-hover-bg: #982054;
+  --default-button-bg: #982054;
+  --default-button-hover-bg: #761b43;
+  --selected-bg: #ffe4ef;
+  --selected-row: #fff0f5;
+  --body-bg: #fff9fc;
+  --body-fg: #593447;
+  --body-quiet-color: #765364;
+  --module-bg: #b52e6b;
+  --module-fg: #fff;
+  --hairline-color: #f5d2e2;
+  --border-color: #efb9d1;
+}
+.travel-dashboard { max-width: 1280px; width: 100%; }
+.dashboard-intro { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.dashboard-kicker { color: #b52e6b; font-weight: 600; margin: 0 0 3px; }
+.dashboard-intro h1 { margin: 0; font-size: 30px; color: var(--body-fg); }
+.dashboard-report { display: inline-block; padding: 11px 17px; border-radius: 12px; background: #b52e6b; color: #fff !important; font-weight: 600; }
+.dashboard-report:hover { background: #982054; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 22px; }
+.dashboard-card, .dashboard-panel { border: 1px solid var(--border-color); border-radius: 14px; background: var(--body-bg); overflow: hidden; }
+.dashboard-card { display: flex; flex-direction: column; gap: 3px; padding: 16px; }
+.dashboard-card strong { color: var(--link-fg); font-size: 29px; line-height: 1.15; }
+.dashboard-card small { color: var(--body-quiet-color); }
+.dashboard-card:hover { background: var(--selected-bg); }
+.dashboard-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.dashboard-panel h2, .dashboard-management > h2 { font-size: 18px; font-weight: 600; color: var(--body-fg); padding: 12px 14px; margin: 0; }
+.dashboard-scroll { overflow-x: auto; }
+.dashboard-panel table { width: 100%; }
+.dashboard-panel th, .dashboard-panel td { padding: 9px 12px; vertical-align: top; }
+.dashboard-management { margin-top: 20px; }
+.dashboard-management > h2 { padding-left: 0; }
+.dashboard-apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; align-items: start; }
+.dashboard-management .module { margin-bottom: 12px; }
+.dashboard-apps .module table { width: 100%; }
+@media (max-width: 600px) {
+  .dashboard-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-card { padding: 11px; }
+}
+
+
+/* Keep Django's theme switch readable in dark mode as well. */
+html[data-theme="dark"] {
+  --primary: #783455;
+  --secondary: #652840;
+  --accent: #ffb3d1;
+  --body-bg: #231b22;
+  --body-fg: #f9eaf2;
+  --body-quiet-color: #d7baca;
+  --link-fg: #ffb3d1;
+  --link-hover-color: #ffd5e6;
+  --header-bg: #652840;
+  --header-color: #fff4f9;
+  --button-bg: #a52c63;
+  --button-hover-bg: #87304f;
+  --module-bg: #783455;
+  --hairline-color: #49313f;
+  --border-color: #593849;
+  --selected-bg: #49313f;
+}
+@media (prefers-color-scheme: dark) {
+  html[data-theme="auto"] {
+    --primary: #783455;
+    --secondary: #652840;
+    --accent: #ffb3d1;
+    --body-bg: #231b22;
+    --body-fg: #f9eaf2;
+    --body-quiet-color: #d7baca;
+    --link-fg: #ffb3d1;
+    --link-hover-color: #ffd5e6;
+    --header-bg: #652840;
+    --header-color: #fff4f9;
+    --button-bg: #a52c63;
+    --button-hover-bg: #87304f;
+    --module-bg: #783455;
+    --hairline-color: #49313f;
+    --border-color: #593849;
+    --selected-bg: #49313f;
+  }
+}

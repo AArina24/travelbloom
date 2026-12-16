@@ -3,6 +3,7 @@ from io import BytesIO
 
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth import get_user_model
+from django.core.exceptions import PermissionDenied
 from django.http import HttpResponse
 from django.shortcuts import render
 from openpyxl import Workbook
@@ -49,11 +50,24 @@ def _excel_value(value):
 
 @staff_member_required
 def export_report(request):
-    selected_tables = set(request.POST.getlist("tables")) if request.method == "POST" else {"bookings"}
-    selected_tables &= set(REPORT_MODELS)
+    from .admin import site
+
+    # Staff may export only models they can view in the admin.
+    allowed = {
+        key: (label, model) for key, (label, model) in REPORT_MODELS.items()
+        if site._registry[model].has_view_or_change_permission(request)
+    }
+    if not allowed:
+        raise PermissionDenied
+    if request.method == "POST":
+        selected_tables = set(request.POST.getlist("tables"))
+        if selected_tables - set(allowed):
+            raise PermissionDenied
+    else:
+        selected_tables = {"bookings"} if "bookings" in allowed else {next(iter(allowed))}
     tables = []
     selections = {}
-    for key, (label, model) in REPORT_MODELS.items():
+    for key, (label, model) in allowed.items():
         fields = _public_fields(model)
         chosen = set(request.POST.getlist(f"fields_{key}")) if request.method == "POST" else {f.name for f in fields}
         selections[key] = [field for field in fields if field.name in chosen]
@@ -72,7 +86,7 @@ def export_report(request):
         else:
             workbook = Workbook()
             workbook.remove(workbook.active)
-            for key, (label, model) in REPORT_MODELS.items():
+            for key, (label, model) in allowed.items():
                 if key not in selected_tables:
                     continue
                 fields = selections[key]
