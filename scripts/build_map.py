@@ -42,9 +42,9 @@ def main():
     grid += "".join(f'<path d="M0 {y}h900"/>' for y in range(30, 356, 50))
     land = "".join(f'<path d="{path}"/>' for path in paths if path)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 355">
-<rect width="900" height="355" fill="#f9f1f4"/>
-<g fill="none" stroke="#eddee5" stroke-width=".7">{grid}</g>
-<g fill="#ead9e1" stroke="#d6bac8" stroke-width=".55" stroke-linejoin="round" fill-rule="evenodd">{land}</g>
+<rect width="900" height="355" fill="#fff0f5"/>
+<g fill="none" stroke="#f8dce9" stroke-width=".7">{grid}</g>
+<g fill="#ffdaeb" stroke="#efb4ce" stroke-width=".55" stroke-linejoin="round" fill-rule="evenodd">{land}</g>
 </svg>'''
     Path("agency/static/agency/images/world.svg").write_text(svg, encoding="utf-8")
 

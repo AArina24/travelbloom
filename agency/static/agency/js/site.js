@@ -140,7 +140,7 @@ function barChart(containerId, detailId, labels, values, formatValue, fixedMax) 
     });
     item.append(
       svgElement("text", { x: 2, y: y + 18, class: "chart-label" }, labels[index]),
-      svgElement("rect", { x: 120, y: y + 3, width: 235, height: 19, rx: 7, fill: "#f2e5eb" }),
+      svgElement("rect", { x: 120, y: y + 3, width: 235, height: 19, rx: 7, fill: "#fce0ed" }),
       svgElement("rect", { x: 120, y: y + 3, width: Math.min(235, value / maximum * 235), height: 19, rx: 7, class: "chart-bar" }),
       svgElement("text", { x: 435, y: y + 18, class: "chart-value", "text-anchor": "end" }, formatValue(value))
     );
@@ -157,9 +157,9 @@ function barChart(containerId, detailId, labels, values, formatValue, fixedMax) 
 function seasonChart(labels, percentages, counts) {
   const container = document.getElementById("chart-seasons");
   const detail = document.getElementById("detail-seasons");
-  const colors = ["#a84665", "#df9eb2", "#c87992", "#b5a3b2"];
+  const colors = ["#ff83b5", "#ffb3d1", "#e85e9e", "#d18fb6"];
   const svg = svgElement("svg", { viewBox: "0 0 160 160", "aria-hidden": "true" });
-  svg.append(svgElement("circle", { cx: 80, cy: 80, r: 57, fill: "none", stroke: "#f2e5eb", "stroke-width": 20 }));
+  svg.append(svgElement("circle", { cx: 80, cy: 80, r: 57, fill: "none", stroke: "#fce0ed", "stroke-width": 20 }));
   const circumference = 2 * Math.PI * 57;
   let offset = 0;
   percentages.forEach((value, index) => {

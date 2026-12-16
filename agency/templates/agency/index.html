@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcf9fa">
+  <meta name="theme-color" content="#fff0f5">
   <title>TravelBloom · Туристическое агентство</title>
   <link rel="stylesheet" href="{% static 'agency/css/site.css' %}">
   <script defer src="{% static 'agency/js/site.js' %}"></script>
@@ -15,7 +15,7 @@
     <div class="header-inner wrap">
       <a class="brand" href="/" aria-label="TravelBloom, главная">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="2">
+          <g fill="#ffd1e5" stroke="currentColor" stroke-width="2">
             <ellipse cx="20" cy="10" rx="4" ry="7"/><ellipse cx="20" cy="30" rx="4" ry="7"/>
             <ellipse cx="10" cy="20" rx="7" ry="4"/><ellipse cx="30" cy="20" rx="7" ry="4"/>
           </g>
@@ -50,7 +50,7 @@
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="hero-label">Туристическое агентство</p>
+        <p class="hero-label"><span class="plane" aria-hidden="true">✈︎</span> Розовое агентство</p>
         <h1 id="hero-title">Туры и путешествия</h1>
         <p class="hero-description">Выберите направление, рассчитайте стоимость и забронируйте тур.</p>
       </div>
@@ -62,7 +62,7 @@
 
     <section id="tours" class="section" aria-labelledby="tours-title">
       <div class="section-heading">
-        <div><h2 id="tours-title">Найдите свой тур</h2></div>
+        <div><h2 id="tours-title"><span class="section-icon" aria-hidden="true">🌸</span>Найдите свой тур</h2></div>
         <p class="section-description">Выберите направление или найдите тур по названию.</p>
       </div>
       <form class="filters" method="get" action="#tours">
@@ -133,7 +133,7 @@
 
     <section id="map" class="section" aria-labelledby="map-title">
       <div class="section-heading">
-        <div><h2 id="map-title">Карта направлений</h2></div>
+        <div><h2 id="map-title"><span class="section-icon" aria-hidden="true">🗺️</span>Карта направлений</h2></div>
         <p class="section-description">Выберите точку на карте или город в списке, чтобы увидеть достопримечательность.</p>
       </div>
       <div class="atlas">
@@ -191,7 +191,7 @@
 
     <section id="calculator" class="section" aria-labelledby="calculator-title">
       <div class="section-heading">
-        <div><h2 id="calculator-title">Калькулятор поездки</h2></div>
+        <div><h2 id="calculator-title"><span class="section-icon" aria-hidden="true">🧮</span>Калькулятор поездки</h2></div>
         <p class="section-description">Оцените стоимость тура с отелем и арендой автомобиля.</p>
       </div>
       <div class="calculator">
@@ -217,7 +217,7 @@
 
     <section id="statistics" class="section" aria-labelledby="statistics-title">
       <div class="section-heading">
-        <div><h2 id="statistics-title">Статистика путешествий</h2></div>
+        <div><h2 id="statistics-title"><span class="section-icon" aria-hidden="true">📊</span>Статистика путешествий</h2></div>
         <p class="section-description">Данные каталога и заявок. Выберите элемент диаграммы, чтобы увидеть значение.</p>
       </div>
       <div class="chart-grid" id="charts" aria-live="polite">
