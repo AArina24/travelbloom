@@ -42,6 +42,9 @@ function initAtlas() {
     document.getElementById("landmark-city").textContent = choice.dataset.city;
     document.getElementById("landmark-title").textContent = choice.dataset.landmark;
     document.getElementById("landmark-description").textContent = choice.dataset.description;
+    const image = document.getElementById("landmark-image");
+    image.src = choice.dataset.image;
+    image.alt = choice.dataset.landmark;
     // Place the landmark label beside the selected point on the SVG map.
     const pin = pins.find(item => item.dataset.place === place);
     const dot = pin.querySelector(".pin-dot");

@@ -9,6 +9,18 @@ from .forms import BookingForm, RegistrationForm
 from .models import Booking, Destination, Tour
 
 
+# Local photographs are optional for destinations added in the admin.
+CITY_PHOTOS = {
+    "Париж": "paris", "Рим": "rome", "Дубай": "dubai",
+    "Бангкок": "bangkok", "Токио": "tokyo",
+}
+TOUR_PHOTOS = {
+    "Сакура в Токио": "sakura",
+    "Весна на Монмартре": "paris-park",
+    "Римские каникулы": "rome-evening",
+}
+
+
 def home(request):
     tours = Tour.objects.select_related("destination").all()
     query = request.GET.get("q", "").strip()
@@ -24,7 +36,10 @@ def home(request):
     if ordering not in {"price", "-price", "start_date", "-start_date", "title"}:
         ordering = "start_date"
     tours = tours.order_by(ordering)
-    cards = [{"tour": tour} for tour in tours]
+    cards = []
+    for tour in tours:
+        photo = TOUR_PHOTOS.get(tour.title) or CITY_PHOTOS.get(tour.destination.city)
+        cards.append({"tour": tour, "photo": f"agency/images/photos/{photo}.webp" if photo else None})
     # The calculator uses the complete catalog even when search is filtered.
     calculator_tours = Tour.objects.select_related("destination").order_by("start_date", "title")
     return render(request, "agency/index.html", {

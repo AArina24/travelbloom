@@ -49,15 +49,21 @@
     {% endif %}
 
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="hero-label"><span class="plane" aria-hidden="true">✈︎</span> Розовое агентство</p>
-        <h1 id="hero-title">Туры и путешествия</h1>
-        <p class="hero-description">Выберите направление, рассчитайте стоимость и забронируйте тур.</p>
+      <div class="hero-intro">
+        <div class="hero-copy">
+          <p class="hero-label"><span class="plane" aria-hidden="true">✈︎</span> Розовое агентство</p>
+          <h1 id="hero-title">Туры и путешествия</h1>
+          <p class="hero-description">Выберите направление, рассчитайте стоимость и забронируйте тур.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="button" href="#tours">Выбрать тур</a>
+          <a class="hero-link" href="#map">Открыть карту</a>
+        </div>
       </div>
-      <div class="hero-actions">
-        <a class="button" href="#tours">Выбрать тур</a>
-        <a class="hero-link" href="#map">Открыть карту</a>
-      </div>
+      <figure class="hero-photo">
+        <img src="{% static 'agency/images/photos/hero-sakura.webp' %}" alt="Лодки среди цветущей сакуры в Токио" fetchpriority="high">
+        <figcaption>Сакура · Токио</figcaption>
+      </figure>
     </section>
 
     <section id="tours" class="section" aria-labelledby="tours-title">
@@ -88,6 +94,9 @@
       <div class="tour-grid" id="tour-grid">
         {% for card in cards %}
         <article class="tour-card">
+          {% if card.photo %}
+          <img class="tour-photo" src="{% static card.photo %}" alt="" loading="lazy" decoding="async">
+          {% endif %}
           <div class="tour-content">
             <p class="card-location">{{ card.tour.destination.city }}, {{ card.tour.destination.country }}</p>
             <h3>{{ card.tour.title }}</h3>
@@ -171,15 +180,16 @@
             </svg>
           </div>
           <div class="map-choices" aria-label="Выбор города">
-            <button type="button" data-place="paris" data-city="Париж" data-landmark="Эйфелева башня" data-description="Железная башня на Марсовом поле и один из главных символов Парижа." aria-pressed="false">Париж</button>
-            <button type="button" data-place="rome" data-city="Рим" data-landmark="Колизей" data-description="Античный амфитеатр в центре Рима, открытый в I веке." aria-pressed="true">Рим</button>
-            <button type="button" data-place="dubai" data-city="Дубай" data-landmark="Бурдж-Халифа" data-description="Небоскрёб в центре Дубая с обзорными площадками над городом." aria-pressed="false">Дубай</button>
-            <button type="button" data-place="bangkok" data-city="Бангкок" data-landmark="Храм Ват Арун" data-description="Храм на берегу реки Чаупхрая с украшенными башнями." aria-pressed="false">Бангкок</button>
-            <button type="button" data-place="tokyo" data-city="Токио" data-landmark="Токийская башня" data-description="Красно-белая башня в районе Минато с панорамным видом на Токио." aria-pressed="false">Токио</button>
+            <button type="button" data-place="paris" data-image="{% static 'agency/images/photos/paris.webp' %}" data-city="Париж" data-landmark="Эйфелева башня" data-description="Железная башня на Марсовом поле и один из главных символов Парижа." aria-pressed="false">Париж</button>
+            <button type="button" data-place="rome" data-image="{% static 'agency/images/photos/rome.webp' %}" data-city="Рим" data-landmark="Колизей" data-description="Античный амфитеатр в центре Рима, открытый в I веке." aria-pressed="true">Рим</button>
+            <button type="button" data-place="dubai" data-image="{% static 'agency/images/photos/dubai.webp' %}" data-city="Дубай" data-landmark="Бурдж-Халифа" data-description="Небоскрёб в центре Дубая с обзорными площадками над городом." aria-pressed="false">Дубай</button>
+            <button type="button" data-place="bangkok" data-image="{% static 'agency/images/photos/bangkok.webp' %}" data-city="Бангкок" data-landmark="Храм Ват Арун" data-description="Храм на берегу реки Чаупхрая с украшенными башнями." aria-pressed="false">Бангкок</button>
+            <button type="button" data-place="tokyo" data-image="{% static 'agency/images/photos/tokyo.webp' %}" data-city="Токио" data-landmark="Токийская башня" data-description="Красно-белая башня в районе Минато с панорамным видом на Токио." aria-pressed="false">Токио</button>
           </div>
           <p class="map-credit">Карта на основе данных Natural Earth</p>
         </div>
         <aside class="landmark-detail" aria-live="polite">
+          <img id="landmark-image" src="{% static 'agency/images/photos/rome.webp' %}" alt="Колизей" loading="lazy">
           <div class="landmark-copy">
             <p class="card-location" id="landmark-city">Рим</p>
             <h3 id="landmark-title">Колизей</h3>
@@ -229,6 +239,25 @@
       <p id="chart-error" class="empty-state" hidden>Статистика временно недоступна. Обновите страницу позже.</p>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><span>TravelBloom · Туристическое агентство</span><a href="/api/docs/">Документация API</a><a href="#hero-title">Наверх ↑</a></div></footer>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner"><span>TravelBloom · Туристическое агентство</span><a href="/api/docs/">Документация API</a><a href="#hero-title">Наверх ↑</a></div>
+      <details class="photo-credits">
+        <summary>Источники фотографий</summary>
+        <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Sakura_and_boats_in_the_Chidorigafuchi_Moat_-_Tokyo,_Japan_-_DSC06047.jpg">Сакура и лодки в Токио</a> · Daderot · CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Cherry_blossoms_in_Yoyogi_Park_Tokyo_20170403.jpg">Сакура в парке Ёёги</a> · ウィキ太郎 (Wiki Taro) · CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Eiffel_tower_paris_france.jpg">Париж</a> · TheDigitalArtist · CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Paris_75007_Champ-de-Mars_-_lac_2013-05-07.jpg">Париж, Марсово поле</a> · Diagram Lajard · CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Colosseum,_Rome.jpg">Колизей</a> · Julian Lupyan · CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Colosseum_of_Rome,_Italy.jpg">Колизей вечером</a> · Wilfredo Rodríguez (Wilfredor) · CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:The_Dubai_Fountain_%26_Burj_Khalifa_Pixabay.jpg">Дубай</a> · Christian Raggini · CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Wat_Arun_Bangkok._(48047658306).jpg">Храм Ват Арун</a> · Bernard Spragg. NZ from Christchurch, New Zealand · CC0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Tokyo_Tower_at_night_-_DSC00818.JPG">Токийская башня</a> · Daderot · CC0</li>
+        </ul>
+        <p>Wikimedia Commons · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>. Фотографии уменьшены и сохранены в WebP.</p>
+      </details>
+    </div>
+  </footer>
 </body>
 </html>
