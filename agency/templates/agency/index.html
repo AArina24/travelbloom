@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5ee">
+  <meta name="theme-color" content="#fcf9fa">
   <title>TravelBloom · Туристическое агентство</title>
   <link rel="stylesheet" href="{% static 'agency/css/site.css' %}">
   <script defer src="{% static 'agency/js/site.js' %}"></script>
@@ -14,10 +14,12 @@
   <header class="site-header">
     <div class="header-inner wrap">
       <a class="brand" href="/" aria-label="TravelBloom, главная">
-        <svg class="brand-mark" viewBox="0 0 42 42" aria-hidden="true">
-          <circle cx="21" cy="21" r="20" fill="#204b40"/>
-          <g fill="#f3b49c"><ellipse cx="21" cy="12" rx="3.3" ry="7"/><ellipse cx="21" cy="30" rx="3.3" ry="7"/><ellipse cx="12" cy="21" rx="7" ry="3.3"/><ellipse cx="30" cy="21" rx="7" ry="3.3"/></g>
-          <circle cx="21" cy="21" r="3" fill="#fff1d2"/>
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="2">
+            <ellipse cx="20" cy="10" rx="4" ry="7"/><ellipse cx="20" cy="30" rx="4" ry="7"/>
+            <ellipse cx="10" cy="20" rx="7" ry="4"/><ellipse cx="30" cy="20" rx="7" ry="4"/>
+          </g>
+          <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
         </svg>
         <span>TravelBloom</span>
       </a>
@@ -48,23 +50,19 @@
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> Туристическое агентство</p>
-        <h1 id="hero-title">Путешествия, которые запомнятся</h1>
-        <p class="hero-description">Выберите направление, рассчитайте поездку и забронируйте тур в несколько шагов.</p>
-        <div class="hero-actions">
-          <a class="button button-peach" href="#tours">Выбрать тур <span aria-hidden="true">→</span></a>
-          <a class="hero-link" href="#map">Открыть карту <span aria-hidden="true">→</span></a>
-        </div>
+        <p class="hero-label">Туристическое агентство</p>
+        <h1 id="hero-title">Туры и путешествия</h1>
+        <p class="hero-description">Выберите направление, рассчитайте стоимость и забронируйте тур.</p>
       </div>
-      <div class="hero-art">
-        <img src="{% static 'agency/images/hero.svg' %}" alt="Иллюстрация побережья с горами, морем и городком">
-        <span class="art-caption">TravelBloom · Travel atlas</span>
+      <div class="hero-actions">
+        <a class="button" href="#tours">Выбрать тур</a>
+        <a class="hero-link" href="#map">Открыть карту</a>
       </div>
     </section>
 
     <section id="tours" class="section" aria-labelledby="tours-title">
       <div class="section-heading">
-        <div><p class="eyebrow">01 / Каталог</p><h2 id="tours-title">Найдите свой тур</h2></div>
+        <div><h2 id="tours-title">Найдите свой тур</h2></div>
         <p class="section-description">Выберите направление или найдите тур по названию.</p>
       </div>
       <form class="filters" method="get" action="#tours">
@@ -90,13 +88,10 @@
       <div class="tour-grid" id="tour-grid">
         {% for card in cards %}
         <article class="tour-card">
-          <div class="tour-image">
-            <img src="{% static card.image %}" alt="" loading="lazy">
-            <span class="location-tag">{{ card.tour.destination.city }} · {{ card.tour.destination.country }}</span>
-          </div>
           <div class="tour-content">
-            <p class="tour-date">{{ card.tour.start_date|date:"d.m.Y" }} – {{ card.tour.end_date|date:"d.m.Y" }}</p>
+            <p class="card-location">{{ card.tour.destination.city }}, {{ card.tour.destination.country }}</p>
             <h3>{{ card.tour.title }}</h3>
+            <p class="tour-date">{{ card.tour.start_date|date:"d.m.Y" }} – {{ card.tour.end_date|date:"d.m.Y" }}</p>
             <p class="tour-description">{{ card.tour.description|truncatechars:105 }}</p>
             <div class="tour-meta"><span class="rating">★ {{ card.tour.destination.rating }}/10</span><strong>{{ card.tour.price|floatformat:0 }} € <small>/ чел.</small></strong></div>
             {% if user.is_authenticated %}
@@ -121,7 +116,7 @@
 
     {% if user.is_authenticated %}
     <section id="bookings" class="section" aria-labelledby="bookings-title">
-      <div class="section-heading"><div><p class="eyebrow">Личный кабинет</p><h2 id="bookings-title">Мои бронирования</h2></div></div>
+      <div class="section-heading"><div><h2 id="bookings-title">Мои бронирования</h2></div></div>
       {% if my_bookings %}
       <div class="booking-list">
         {% for booking in my_bookings %}
@@ -138,7 +133,7 @@
 
     <section id="map" class="section" aria-labelledby="map-title">
       <div class="section-heading">
-        <div><p class="eyebrow">02 / Атлас</p><h2 id="map-title">Карта направлений</h2></div>
+        <div><h2 id="map-title">Карта направлений</h2></div>
         <p class="section-description">Выберите точку на карте или город в списке, чтобы увидеть достопримечательность.</p>
       </div>
       <div class="atlas">
@@ -168,21 +163,25 @@
               <g class="map-pin" data-place="tokyo" tabindex="0" role="button" aria-label="Токио">
                 <circle class="pin-halo" cx="799" cy="116" r="12"/><circle class="pin-dot" cx="799" cy="116" r="6"/><text x="799" y="96" text-anchor="middle">Токио</text>
               </g>
+              <!-- The selected landmark is labelled directly on the map. -->
+              <g id="map-annotation" aria-hidden="true">
+                <rect rx="6" height="27"/>
+                <text></text>
+              </g>
             </svg>
           </div>
           <div class="map-choices" aria-label="Выбор города">
-            <button type="button" data-place="paris" data-city="Париж" data-landmark="Эйфелева башня" data-description="Железная башня на Марсовом поле и один из главных символов Парижа." data-image="{% static 'agency/images/paris.svg' %}" aria-pressed="false">Париж</button>
-            <button type="button" data-place="rome" data-city="Рим" data-landmark="Колизей" data-description="Античный амфитеатр в центре Рима, открытый в I веке." data-image="{% static 'agency/images/rome.svg' %}" aria-pressed="true">Рим</button>
-            <button type="button" data-place="dubai" data-city="Дубай" data-landmark="Бурдж-Халифа" data-description="Небоскрёб в центре Дубая с обзорными площадками над городом." data-image="{% static 'agency/images/dubai.svg' %}" aria-pressed="false">Дубай</button>
-            <button type="button" data-place="bangkok" data-city="Бангкок" data-landmark="Храм Ват Арун" data-description="Храм на берегу реки Чаупхрая с украшенными башнями." data-image="{% static 'agency/images/bangkok.svg' %}" aria-pressed="false">Бангкок</button>
-            <button type="button" data-place="tokyo" data-city="Токио" data-landmark="Токийская башня" data-description="Красно-белая башня в районе Минато с панорамным видом на Токио." data-image="{% static 'agency/images/tokyo.svg' %}" aria-pressed="false">Токио</button>
+            <button type="button" data-place="paris" data-city="Париж" data-landmark="Эйфелева башня" data-description="Железная башня на Марсовом поле и один из главных символов Парижа." aria-pressed="false">Париж</button>
+            <button type="button" data-place="rome" data-city="Рим" data-landmark="Колизей" data-description="Античный амфитеатр в центре Рима, открытый в I веке." aria-pressed="true">Рим</button>
+            <button type="button" data-place="dubai" data-city="Дубай" data-landmark="Бурдж-Халифа" data-description="Небоскрёб в центре Дубая с обзорными площадками над городом." aria-pressed="false">Дубай</button>
+            <button type="button" data-place="bangkok" data-city="Бангкок" data-landmark="Храм Ват Арун" data-description="Храм на берегу реки Чаупхрая с украшенными башнями." aria-pressed="false">Бангкок</button>
+            <button type="button" data-place="tokyo" data-city="Токио" data-landmark="Токийская башня" data-description="Красно-белая башня в районе Минато с панорамным видом на Токио." aria-pressed="false">Токио</button>
           </div>
           <p class="map-credit">Карта на основе данных Natural Earth</p>
         </div>
         <aside class="landmark-detail" aria-live="polite">
-          <img id="landmark-image" src="{% static 'agency/images/rome.svg' %}" alt="">
           <div class="landmark-copy">
-            <p class="eyebrow" id="landmark-city">Рим</p>
+            <p class="card-location" id="landmark-city">Рим</p>
             <h3 id="landmark-title">Колизей</h3>
             <p id="landmark-description">Античный амфитеатр в центре Рима, открытый в I веке.</p>
           </div>
@@ -192,7 +191,7 @@
 
     <section id="calculator" class="section" aria-labelledby="calculator-title">
       <div class="section-heading">
-        <div><p class="eyebrow">03 / Планирование</p><h2 id="calculator-title">Калькулятор поездки</h2></div>
+        <div><h2 id="calculator-title">Калькулятор поездки</h2></div>
         <p class="section-description">Оцените стоимость тура с отелем и арендой автомобиля.</p>
       </div>
       <div class="calculator">
@@ -208,7 +207,7 @@
           <div class="field"><label for="calc-car">Дней аренды авто</label><input id="calc-car" type="number" min="0" max="30" value="0"></div>
         </div>
         <div class="calc-result">
-          <p class="eyebrow">Ориентировочная сумма</p>
+          <p class="result-label">Ориентировочная сумма</p>
           <output id="calc-total" for="calc-tour calc-people calc-hotel calc-nights calc-car">—</output>
           <p id="calc-breakdown">Стоимость обновляется при изменении параметров.</p>
           <small>Авто · 45 € в день</small>
@@ -218,7 +217,7 @@
 
     <section id="statistics" class="section" aria-labelledby="statistics-title">
       <div class="section-heading">
-        <div><p class="eyebrow">04 / Аналитика</p><h2 id="statistics-title">Статистика путешествий</h2></div>
+        <div><h2 id="statistics-title">Статистика путешествий</h2></div>
         <p class="section-description">Данные каталога и заявок. Выберите элемент диаграммы, чтобы увидеть значение.</p>
       </div>
       <div class="chart-grid" id="charts" aria-live="polite">

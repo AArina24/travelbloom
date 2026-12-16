@@ -42,7 +42,24 @@ function initAtlas() {
     document.getElementById("landmark-city").textContent = choice.dataset.city;
     document.getElementById("landmark-title").textContent = choice.dataset.landmark;
     document.getElementById("landmark-description").textContent = choice.dataset.description;
-    document.getElementById("landmark-image").src = choice.dataset.image;
+    // Place the landmark label beside the selected point on the SVG map.
+    const pin = pins.find(item => item.dataset.place === place);
+    const dot = pin.querySelector(".pin-dot");
+    const annotation = document.getElementById("map-annotation");
+    const label = annotation.querySelector("text");
+    const box = annotation.querySelector("rect");
+    const title = choice.dataset.landmark;
+    const width = Math.min(210, Math.max(90, title.length * 7.5 + 20));
+    const cx = Number(dot.getAttribute("cx"));
+    const cy = Number(dot.getAttribute("cy"));
+    const x = cx + width + 14 < 900 ? cx + 12 : cx - width - 12;
+    const y = Math.max(4, cy - 36);
+    box.setAttribute("x", x);
+    box.setAttribute("y", y);
+    box.setAttribute("width", width);
+    label.setAttribute("x", x + 10);
+    label.setAttribute("y", y + 18);
+    label.textContent = title;
   }
   choices.forEach(choice => choice.addEventListener("click", () => selectPlace(choice.dataset.place)));
   pins.forEach(pin => activateWithKeyboard(pin, () => selectPlace(pin.dataset.place)));
@@ -123,7 +140,7 @@ function barChart(containerId, detailId, labels, values, formatValue, fixedMax) 
     });
     item.append(
       svgElement("text", { x: 2, y: y + 18, class: "chart-label" }, labels[index]),
-      svgElement("rect", { x: 120, y: y + 3, width: 235, height: 19, rx: 7, fill: "#e5ede3" }),
+      svgElement("rect", { x: 120, y: y + 3, width: 235, height: 19, rx: 7, fill: "#f2e5eb" }),
       svgElement("rect", { x: 120, y: y + 3, width: Math.min(235, value / maximum * 235), height: 19, rx: 7, class: "chart-bar" }),
       svgElement("text", { x: 435, y: y + 18, class: "chart-value", "text-anchor": "end" }, formatValue(value))
     );
@@ -140,9 +157,9 @@ function barChart(containerId, detailId, labels, values, formatValue, fixedMax) 
 function seasonChart(labels, percentages, counts) {
   const container = document.getElementById("chart-seasons");
   const detail = document.getElementById("detail-seasons");
-  const colors = ["#69947f", "#e7a47f", "#b96e5e", "#8ba6a2"];
+  const colors = ["#a84665", "#df9eb2", "#c87992", "#b5a3b2"];
   const svg = svgElement("svg", { viewBox: "0 0 160 160", "aria-hidden": "true" });
-  svg.append(svgElement("circle", { cx: 80, cy: 80, r: 57, fill: "none", stroke: "#e5ede3", "stroke-width": 20 }));
+  svg.append(svgElement("circle", { cx: 80, cy: 80, r: 57, fill: "none", stroke: "#f2e5eb", "stroke-width": 20 }));
   const circumference = 2 * Math.PI * 57;
   let offset = 0;
   percentages.forEach((value, index) => {

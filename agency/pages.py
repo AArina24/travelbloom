@@ -8,12 +8,6 @@ from django.views.decorators.http import require_POST
 from .forms import BookingForm, RegistrationForm
 from .models import Booking, Destination, Tour
 
-# Original illustrations are used for known cities, with a fallback for new ones.
-CITY_ART = {
-    "Париж": "paris", "Рим": "rome", "Токио": "tokyo",
-    "Дубай": "dubai", "Бангкок": "bangkok",
-}
-
 
 def home(request):
     tours = Tour.objects.select_related("destination").all()
@@ -30,10 +24,7 @@ def home(request):
     if ordering not in {"price", "-price", "start_date", "-start_date", "title"}:
         ordering = "start_date"
     tours = tours.order_by(ordering)
-    cards = [
-        {"tour": tour, "image": f"agency/images/{CITY_ART.get(tour.destination.city, 'landscape')}.svg"}
-        for tour in tours
-    ]
+    cards = [{"tour": tour} for tour in tours]
     # The calculator uses the complete catalog even when search is filtered.
     calculator_tours = Tour.objects.select_related("destination").order_by("start_date", "title")
     return render(request, "agency/index.html", {
