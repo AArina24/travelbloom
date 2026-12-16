@@ -1,4 +1,4 @@
-/* Soft pink colors from the original TravelBloom page. */
+/* Розовая палитра TravelBloom. */
 :root {
   --ink: #593447;
   --muted: #765364;
@@ -49,7 +49,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: var(--surface);
 }
 
-/* Header and shared controls */
+/* Шапка и общие элементы */
 .site-header { border-bottom: 1px solid var(--line); background: #fff7fb; }
 .header-inner { min-height: 72px; display: flex; align-items: center; gap: 24px; }
 .brand {
@@ -98,7 +98,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .button-outline { background: transparent; color: var(--accent); border-color: var(--field-line); }
 .button-outline:hover { background: var(--soft); border-color: var(--accent); }
 
-/* Intro */
+/* Приветственный блок */
 .hero {
   margin-top: 24px;
   display: grid;
@@ -161,7 +161,7 @@ h1 {
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
 .hero-link { font-size: 15px; }
 
-/* Catalog and forms */
+/* Каталог и формы */
 .section { margin-top: clamp(40px, 5vw, 68px); }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
 h2 {
@@ -245,7 +245,7 @@ select { padding-right: 26px; }
 .message { margin: 0 0 8px; }
 .message.error { color: #883346; background: var(--soft); }
 
-/* Interactive map */
+/* Интерактивная карта */
 .atlas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, 26%); gap: 14px; align-items: stretch; }
 .map-area { padding: 14px; }
 .map-frame { border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--soft); }
@@ -301,7 +301,7 @@ select { padding-right: 26px; }
 .landmark-copy h3 { font-size: 24px; margin: 5px 0 8px; }
 .landmark-copy p:last-child { margin: 0; color: var(--muted); font-size: 14px; }
 
-/* Calculator and charts */
+/* Калькулятор и диаграммы */
 .calculator { display: grid; grid-template-columns: minmax(0, 1fr) 32%; }
 .calc-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; padding: 20px; }
 .wide { grid-column: 1 / -1; }
@@ -353,7 +353,7 @@ select { padding-right: 26px; }
 .photo-credits ul { padding-left: 20px; }
 .photo-credits p { margin-bottom: 0; }
 
-/* Authentication */
+/* Вход и регистрация */
 .auth-shell {
   width: min(460px, calc(100% - 32px));
   margin: 8vh auto;

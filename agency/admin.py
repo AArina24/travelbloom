@@ -32,7 +32,7 @@ class TravelAdminSite(admin.AdminSite):
             if model_admin.has_view_or_change_permission(request)
         }
         cards = []
-        # Link to lists and creation forms only when the user has permission.
+        # Показываем разделы с учётом прав администратора.
         for model, label in (
             (User, "Пользователи"), (Destination, "Направления"),
             (Tour, "Туры"), (Booking, "Бронирования"),
@@ -76,7 +76,7 @@ site = TravelAdminSite(name="admin")
 
 @admin.register(User, site=site)
 class TravelUserAdmin(UserAdmin):
-    # Django's UserAdmin handles password changes and permission validation.
+    # Стандартная админка Django безопасно меняет пароли и права.
     list_display = ("username", "email", "first_name", "last_name", "is_staff", "is_active", "date_joined")
     list_filter = ("is_staff", "is_active", "date_joined")
     search_fields = ("username", "email", "first_name", "last_name")

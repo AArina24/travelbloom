@@ -29,7 +29,7 @@ def _admin_context(request):
 
 
 def _public_fields(model):
-    # Exclude credentials and permission flags from all downloadable reports.
+    # Не включаем пароли и права доступа в отчёт.
     return [
         field for field in model._meta.concrete_fields
         if field.name not in PRIVATE_USER_FIELDS and field.attname not in PRIVATE_USER_FIELDS
@@ -42,7 +42,7 @@ def _excel_value(value):
     if value is None or isinstance(value, (int, float, bool)):
         return value
     value = str(value)
-    # Excel must treat text as text even if it starts with a formula marker.
+    # Защищаем текстовые ячейки от выполнения формул Excel.
     if value.lstrip().startswith(("=", "+", "-", "@", "\t", "\r")):
         return "'" + value
     return value
@@ -52,7 +52,7 @@ def _excel_value(value):
 def export_report(request):
     from .admin import site
 
-    # Staff may export only models they can view in the admin.
+    # Сотрудник выгружает только доступные ему таблицы.
     allowed = {
         key: (label, model) for key, (label, model) in REPORT_MODELS.items()
         if site._registry[model].has_view_or_change_permission(request)
@@ -84,6 +84,7 @@ def export_report(request):
         elif any(not selections[key] for key in selected_tables):
             error = "Для каждой выбранной таблицы отметьте хотя бы одно поле."
         else:
+            # Каждая выбранная таблица попадёт на отдельный лист.
             workbook = Workbook()
             workbook.remove(workbook.active)
             for key, (label, model) in allowed.items():

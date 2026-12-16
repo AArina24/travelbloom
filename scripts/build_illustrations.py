@@ -1,4 +1,4 @@
-"""Generate the small, original travel illustrations used by the catalog."""
+"""Создаёт иллюстрации для каталога путешествий."""
 from pathlib import Path
 
 OUTPUT = Path("agency/static/agency/images")
@@ -20,7 +20,7 @@ def paris():
     art += path("M0 197L0 175 32 175 32 159 62 159 62 174 95 174 95 153 126 153 126 173 166 173 166 163 199 163 199 189 480 185V240H0Z", "#e4af94")
     art += path("M0 174l16-10 18 10zm31-15 17-11 17 11zm63-6 17-13 18 13zm70 10 18-11 19 11z", "#ad6c63")
     art += windows(38, 166, 3, 2, 8, 10, "#9d7268") + windows(101, 160, 3, 2, 8, 10, "#9d7268")
-    # Open lattice and platforms give the tower a recognizable silhouette.
+    # Решётка и площадки помогают передать силуэт башни.
     art += path("M278 195Q297 154 304 104L310 54 314 40 317 54 323 104Q330 154 349 195H334Q322 171 314 168Q305 171 293 195Z", "#5d6563")
     art += path("M302 142l12-38 12 38zm-6 15h36l4 9h-44z", "#f2c3a2")
     art += path("M300 131h28l2 5h-32zm5-29h18v5h-18zm7-49h4V30h-4z", "#5d6563")

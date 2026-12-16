@@ -7,11 +7,13 @@ from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from agency.admin import site
 from agency.views import BookingViewSet, DestinationViewSet, RegistrationAPIView, StatisticsAPIView, TourViewSet
 
+# Роутер создаёт адреса для методов API.
 router = DefaultRouter()
 router.register("destinations", DestinationViewSet)
 router.register("tours", TourViewSet, basename="tour")
 router.register("bookings", BookingViewSet, basename="booking")
 
+# Общие адреса сайта, админки и документации API.
 urlpatterns = [
     path("", include("agency.urls")),
     path("admin/", site.urls),

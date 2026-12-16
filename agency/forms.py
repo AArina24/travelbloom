@@ -6,6 +6,7 @@ from .models import Booking, Tour
 User = get_user_model()
 
 
+# Django проверяет пароль при регистрации.
 class RegistrationForm(UserCreationForm):
     email = forms.EmailField(required=True, label="Электронная почта")
 
@@ -14,6 +15,7 @@ class RegistrationForm(UserCreationForm):
         fields = ("username", "email")
 
 
+# Проверяем тур и число туристов перед сохранением.
 class BookingForm(forms.ModelForm):
     class Meta:
         model = Booking

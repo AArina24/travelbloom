@@ -1,6 +1,6 @@
 "use strict";
 
-// Small SVG charts use the same local assets on every device and need no CDN.
+// Диаграммы рисуются в SVG на основе данных API.
 const SVG_NS = "http://www.w3.org/2000/svg";
 const numberFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 });
 const moneyFormat = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
@@ -28,7 +28,7 @@ function initAtlas() {
   const routes = [...document.querySelectorAll("[data-route-to]")];
   if (!choices.length) return;
 
-  // The detail panel stays in the layout, so it remains usable on a small screen.
+  // Обновляем карточку выбранного города.
   function selectPlace(place) {
     const choice = choices.find(item => item.dataset.place === place);
     if (!choice) return;
@@ -45,7 +45,7 @@ function initAtlas() {
     const image = document.getElementById("landmark-image");
     image.src = choice.dataset.image;
     image.alt = choice.dataset.landmark;
-    // Place the landmark label beside the selected point on the SVG map.
+    // Размещаем подпись рядом с точкой на карте.
     const pin = pins.find(item => item.dataset.place === place);
     const dot = pin.querySelector(".pin-dot");
     const annotation = document.getElementById("map-annotation");
@@ -69,6 +69,7 @@ function initAtlas() {
   selectPlace("rome");
 }
 
+// Пересчитываем сумму при изменении параметров.
 function initCalculator() {
   const tour = document.getElementById("calc-tour");
   if (!tour) return;

@@ -4,6 +4,7 @@
   <h1>Экспорт данных в XLSX</h1>
   <p>Отметьте таблицы и поля. Каждая выбранная таблица появится на отдельном листе Excel.</p>
   {% if error %}<p class="errornote">{{ error }}</p>{% endif %}
+  {# Для каждой таблицы можно выбрать отдельный набор полей. #}
   <form method="post" id="report-form">
     {% csrf_token %}
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0">
@@ -22,7 +23,7 @@
   </form>
 </div>
 <script>
-  // Fields stay visible without JavaScript, and are disabled for unselected tables when available.
+  // Отключаем поля таблиц, которые не выбраны.
   document.querySelectorAll('#report-form fieldset').forEach(section => {
     const table = section.querySelector('[name="tables"]');
     const sync = () => {

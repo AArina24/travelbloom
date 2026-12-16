@@ -4,7 +4,7 @@ from django.core.management.base import BaseCommand
 
 from agency.models import Destination, Tour
 
-# Existing records are preserved when the command is run again.
+# Повторный запуск сохраняет существующие записи.
 DESTINATIONS = [
     ("Франция", "Париж", 9.2),
     ("Япония", "Токио", 9.5),
@@ -13,7 +13,7 @@ DESTINATIONS = [
     ("Таиланд", "Бангкок", 9.0),
 ]
 
-# The first five titles match the original catalog. Additional departures cover all seasons.
+# Дополнительные туры нужны для примера сезонной статистики.
 TOURS = [
     ("Париж", "Романтические выходные в Париже", "Прогулки по Сене, Лувр и вечерний Монмартр.", "2027-07-10", "2027-07-17", 690),
     ("Токио", "Большое путешествие по Токио", "Современные кварталы, храмы Асакусы и вид на город.", "2027-07-10", "2027-07-17", 1150),
@@ -50,7 +50,7 @@ class Command(BaseCommand):
             if created:
                 created_count += 1
             elif tour.description == "Демонстрационное предложение TravelBloom.":
-                # Replace only the old placeholder text created by the original seed.
+                # Заменяем только старое демонстрационное описание.
                 tour.description = description
                 tour.save(update_fields=["description", "updated_at"])
         self.stdout.write(self.style.SUCCESS(f"Каталог готов. Добавлено туров: {created_count}."))

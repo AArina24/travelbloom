@@ -2,6 +2,7 @@ from django.urls import path
 from django.contrib.auth import views as auth_views
 from .pages import cancel_booking, create_booking, home, register
 
+# Адреса страниц пользовательской части сайта.
 urlpatterns = [
     path("", home, name="home"),
     path("register/", register, name="register"),

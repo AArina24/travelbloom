@@ -1,4 +1,4 @@
-/* Match the admin interface to the public TravelBloom palette. */
+/* Палитра админки в цветах сайта. */
 :root, html[data-theme="light"] {
   --primary: #b52e6b;
   --secondary: #982054;
@@ -47,7 +47,7 @@
   .dashboard-card { padding: 10px; }
 }
 
-/* Keep Django's theme switch readable in dark mode as well. */
+/* Цвета элементов админки в тёмной теме. */
 html[data-theme="dark"] {
   --primary: #783455;
   --secondary: #652840;

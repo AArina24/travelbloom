@@ -11,7 +11,7 @@ User = get_user_model()
 
 class AdminDashboardTests(TestCase):
     def setUp(self):
-        # Tests use unusable passwords and Django's test login helper.
+        # Вход в тестах выполняется через force_login.
         self.manager = User.objects.create_superuser(username="manager", email="manager@example.com", password=None)
         self.customer = User.objects.create_user(username="traveler", email="traveler@example.com")
         self.destination = Destination.objects.create(city="Париж", country="Франция", rating=9)

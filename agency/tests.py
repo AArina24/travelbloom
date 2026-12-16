@@ -13,6 +13,7 @@ from .models import Booking, Destination, TimestampedModel, Tour
 User = get_user_model()
 
 
+# Проверяем основные сценарии сайта и API на тестовой базе.
 class TravelBloomTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username="traveler", email="traveler@example.com", password="TravelPass2027!")
@@ -80,6 +81,7 @@ class TravelBloomTests(TestCase):
         self.assertIsNone(response.json()["next"])
         self.assertEqual(self.client.get("/", {"q": "' OR 1=1 --"}).status_code, 200)
 
+    # Отменённые заявки не участвуют в статистике.
     def test_statistics_exclude_cancelled(self):
         Booking.objects.create(customer=self.user, tour=self.tour, travelers=1, status="confirmed")
         Booking.objects.create(customer=self.other, tour=self.tour, travelers=1, status="cancelled")

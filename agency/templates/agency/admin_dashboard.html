@@ -9,6 +9,7 @@
     {% if report_url %}<a class="dashboard-report" href="{{ report_url }}">Отчёт XLSX</a>{% endif %}
   </div>
 
+  {# Показываем только доступные разделы. #}
   {% if dashboard_cards %}
   <section aria-label="Разделы" class="dashboard-cards">
     {% for card in dashboard_cards %}

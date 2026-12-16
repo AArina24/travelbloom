@@ -12,6 +12,7 @@ class TimestampedModel(models.Model):
         abstract = True
 
 
+# Направление объединяет страну и город.
 class Destination(TimestampedModel):
     country = models.CharField(max_length=100, verbose_name="Страна")
     city = models.CharField(max_length=100, verbose_name="Город")
@@ -30,6 +31,7 @@ class Destination(TimestampedModel):
         return f"{self.city}, {self.country}"
 
 
+# Каждый тур относится к одному направлению.
 class Tour(TimestampedModel):
     destination = models.ForeignKey(Destination, on_delete=models.PROTECT, related_name="tours", verbose_name="Направление")
     title = models.CharField(max_length=200, verbose_name="Название")
@@ -51,6 +53,7 @@ class Tour(TimestampedModel):
         return f"{self.title} — {self.destination}"
 
 
+# Бронь связывает пользователя с выбранным туром.
 class Booking(TimestampedModel):
     STATUS_CHOICES = [("new", "Новая"), ("confirmed", "Подтверждена"), ("cancelled", "Отменена")]
     tour = models.ForeignKey(Tour, on_delete=models.PROTECT, related_name="bookings", verbose_name="Тур")

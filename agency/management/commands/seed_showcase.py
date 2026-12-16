@@ -8,7 +8,7 @@ from agency.models import Booking, Tour
 
 User = get_user_model()
 
-# Example identities use reserved domains and never receive staff privileges.
+# Учебные аккаунты не получают права администратора.
 EXAMPLES = [
     ("demo_anna", "Анна", [
         ("Весна на Монмартре", 2, "confirmed"),
@@ -50,7 +50,7 @@ class Command(BaseCommand):
             user, created = User.objects.get_or_create(
                 username=username, defaults={"email": email, "first_name": first_name}
             )
-            # Never change an existing unrelated account or grant it permissions.
+            # Не изменяем чужие аккаунты и их права.
             if user.email != email or user.is_staff or user.is_superuser:
                 raise CommandError(f"Имя {username} занято другой учётной записью.")
             if created:

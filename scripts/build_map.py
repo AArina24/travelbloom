@@ -1,13 +1,13 @@
-"""Build the bundled map from the Natural Earth data shipped with QGIS.
+"""Создаёт SVG-карту из данных Natural Earth.
 
-Run with a Python installation that includes GDAL and pass world_map.gpkg.
-The map uses an equirectangular projection matching the pins in the template.
+Для запуска нужны GDAL и файл world_map.gpkg.
 """
 import sys
 from pathlib import Path
 from osgeo import ogr
 
 
+# Переводим координаты в систему SVG-карты.
 def project(point):
     longitude, latitude, *_ = point
     return (longitude + 180) * 2.5, (82 - latitude) * 2.5

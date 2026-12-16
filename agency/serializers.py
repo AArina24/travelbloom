@@ -20,7 +20,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
         return User.objects.create_user(**validated_data)
 
     def validate(self, attrs):
-        # Apply the same password rules to API registration and the web form.
+        # Для API действуют те же правила пароля, что и для сайта.
         try:
             validate_password(attrs["password"], User(username=attrs["username"], email=attrs["email"]))
         except DjangoValidationError as error:
@@ -28,6 +28,7 @@ class RegistrationSerializer(serializers.ModelSerializer):
         return attrs
 
 
+# Сериализаторы преобразуют записи базы в JSON и обратно.
 class DestinationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Destination

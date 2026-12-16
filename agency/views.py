@@ -52,6 +52,7 @@ class TourViewSet(CatalogViewSet):
         return queryset
 
 
+# Обычный пользователь видит только свои заявки.
 class BookingViewSet(viewsets.ModelViewSet):
     serializer_class = BookingSerializer
     permission_classes = (IsAuthenticated,)
@@ -68,7 +69,7 @@ class StatisticsAPIView(APIView):
     permission_classes = (AllowAny,)
 
     def get(self, request):
-        # Aggregate prices and bookings separately to avoid multiplying joined rows.
+        # Считаем цены и заявки отдельно, чтобы не дублировать строки.
         destinations = list(Destination.objects.order_by("city"))
         prices_by_id = dict(Tour.objects.values("destination_id").annotate(
             value=Avg("price")).values_list("destination_id", "value"))
