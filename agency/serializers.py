@@ -1,5 +1,7 @@
 from decimal import Decimal
 from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError as DjangoValidationError
 from rest_framework import serializers
 from .models import Booking, Destination, Tour
 
@@ -8,6 +10,7 @@ User = get_user_model()
 
 class RegistrationSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, min_length=8)
+    email = serializers.EmailField(required=True)
 
     class Meta:
         model = User
@@ -15,6 +18,14 @@ class RegistrationSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         return User.objects.create_user(**validated_data)
+
+    def validate(self, attrs):
+        # Apply the same password rules to API registration and the web form.
+        try:
+            validate_password(attrs["password"], User(username=attrs["username"], email=attrs["email"]))
+        except DjangoValidationError as error:
+            raise serializers.ValidationError({"password": error.messages}) from error
+        return attrs
 
 
 class DestinationSerializer(serializers.ModelSerializer):
@@ -49,4 +60,4 @@ class BookingSerializer(serializers.ModelSerializer):
         model = Booking
         fields = ("id", "tour", "customer", "travelers", "status", "total_price", "created_at", "updated_at")
         read_only_fields = ("status", "created_at", "updated_at")
-        extra_kwargs = {"travelers": {"min_value": 1}}
+        extra_kwargs = {"travelers": {"min_value": 1, "max_value": 20}}

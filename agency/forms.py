@@ -24,3 +24,5 @@ class BookingForm(forms.ModelForm):
         self.fields["tour"].queryset = Tour.objects.select_related("destination").order_by("start_date")
         self.fields["tour"].label = "Выберите тур"
         self.fields["travelers"].label = "Туристы"
+        self.fields["travelers"].min_value = 1
+        self.fields["travelers"].max_value = 20

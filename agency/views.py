@@ -68,15 +68,30 @@ class StatisticsAPIView(APIView):
     permission_classes = (AllowAny,)
 
     def get(self, request):
-        destinations = list(Destination.objects.annotate(average_price=Avg("tours__price"), tour_count=Count("tours", distinct=True), booking_count=Count("tours__bookings", distinct=True)).order_by("city"))
+        # Aggregate prices and bookings separately to avoid multiplying joined rows.
+        destinations = list(Destination.objects.order_by("city"))
+        prices_by_id = dict(Tour.objects.values("destination_id").annotate(
+            value=Avg("price")).values_list("destination_id", "value"))
+        active = Booking.objects.exclude(status="cancelled")
+        bookings_by_id = dict(active.values("tour__destination_id").annotate(
+            value=Count("id")).values_list("tour__destination_id", "value"))
         labels = [item.city for item in destinations]
-        prices = [round(float(item.average_price or 0), 2) for item in destinations]
-        popularity = [item.booking_count or item.tour_count for item in destinations]
+        prices = [round(float(prices_by_id.get(item.pk) or 0), 2) for item in destinations]
+        popularity = [bookings_by_id.get(item.pk, 0) for item in destinations]
         ratings = [float(item.rating) for item in destinations]
+        countries = list(Destination.objects.values("country").annotate(
+            rating=Avg("rating")).order_by("country"))
         seasons = [Q(tour__start_date__month__in=[3, 4, 5]), Q(tour__start_date__month__in=[6, 7, 8]), Q(tour__start_date__month__in=[9, 10, 11]), Q(tour__start_date__month__in=[12, 1, 2])]
-        counts = [Booking.objects.filter(condition).count() for condition in seasons]
+        counts = [active.filter(condition).count() for condition in seasons]
         total = sum(counts)
-        season_percent = [round(value * 100 / total) if total else 0 for value in counts]
-        if total and sum(season_percent) < 100:
-            season_percent[counts.index(max(counts))] += 100 - sum(season_percent)
-        return Response({"labels": labels, "prices": prices, "popularity": popularity, "ratings": ratings, "seasons": ["Весна", "Лето", "Осень", "Зима"], "season_percent": season_percent})
+        season_percent = [round(value * 100 / total, 1) if total else 0 for value in counts]
+        if total:
+            largest = counts.index(max(counts))
+            season_percent[largest] = round(season_percent[largest] + 100 - sum(season_percent), 1)
+        return Response({
+            "labels": labels, "prices": prices, "popularity": popularity, "ratings": ratings,
+            "country_labels": [item["country"] for item in countries],
+            "country_ratings": [round(float(item["rating"]), 1) for item in countries],
+            "seasons": ["Весна", "Лето", "Осень", "Зима"], "season_counts": counts,
+            "season_percent": season_percent,
+        })

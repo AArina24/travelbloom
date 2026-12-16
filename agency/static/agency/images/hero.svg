@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" role="img" aria-labelledby="title">
+  <title id="title">Иллюстрация средиземноморского побережья</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8c5a5"/><stop offset="1" stop-color="#ffe8be"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#78b8af"/><stop offset="1" stop-color="#216e71"/></linearGradient>
+    <pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".55" fill="#534d42" opacity=".14"/><circle cx="5" cy="5" r=".45" fill="#fff" opacity=".32"/></pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v480H0z"/>
+  <circle cx="547" cy="104" r="52" fill="#fff1c9"/>
+  <g fill="none" stroke="#f8dfc7" stroke-width="2" opacity=".9">
+    <path d="M21 73q62-11 132 0M115 58q44-7 79 0M368 85q42-8 92-1M598 60q62-8 121 0"/>
+  </g>
+  <path d="M0 212 54 175 100 185 157 133 195 155 238 120 291 165 335 143 396 197 450 177 509 209 577 169 627 184 691 148 760 176V295H0Z" fill="#d58b7a"/>
+  <path d="m0 236 77-46 60 17 74-53 53 38 51-21 75 45 68-28 54 31 69-30 83 21 96-36v135H0Z" fill="#b77970"/>
+  <path d="m0 254 85-34 75 8 54-35 47 25 64-14 66 40 77-23 74 28 91-25 127 14v92H0Z" fill="#947a6c"/>
+  <path fill="url(#sea)" d="M0 247q190-10 355 5t405-3v231H0z"/>
+  <g fill="none" stroke="#c1dfcf" stroke-linecap="round" opacity=".65">
+    <path d="M270 269h100m35 8h90m49-12h110m-340 37h105m67 9h120m-205 30h95m48 16h123m-91 45h87m-275 17h132m-80 29h133" stroke-width="2"/>
+    <path d="M438 291h40m146 14h55m-303 38h36m82 39h48m105 34h47m-254 21h49" stroke-width="1"/>
+  </g>
+  <path d="M0 245q60-15 115-8l44 16 24 31 77 17 50 31-23 22-76-3-54 32-57 34L0 441Z" fill="#d6b38d"/>
+  <path d="M0 266q81-20 142 6l30 28 66 14 43 23-25 8-63-4-55 27-63 34L0 423Z" fill="#567f70"/>
+  <path d="M0 297q70-11 128 11l29 23 62 12-55 18-56 38L0 424Z" fill="#759b77"/>
+  <g stroke="#caa98b" stroke-width="1.5">
+    <g fill="#fce2bc"><path d="M16 234h43v57H16z"/><path d="M57 218h42v68H57z"/><path d="M98 242h44v55H98z"/><path d="M133 262h39v49h-39z"/><path d="M174 276h34v42h-34z"/></g>
+    <g fill="#e99b78"><path d="m12 235 25-16 27 16z"/><path d="m52 219 26-18 25 18z"/><path d="m94 243 25-16 28 16z"/><path d="m129 263 23-15 25 15z"/><path d="m170 277 22-13 21 13z"/></g>
+    <g fill="#679184" stroke="none">
+      <path d="M24 247h6v10h-6zm15 0h6v10h-6zm-15 19h6v10h-6zm40-35h7v11h-7zm16 0h7v11h-7zm-16 19h7v11h-7zm16 0h7v11h-7zm26 6h7v10h-7zm17 0h7v10h-7zm-17 18h7v10h-7zm35 1h6v10h-6zm14 0h6v10h-6zm26 14h6v9h-6zm13 0h6v9h-6z"/>
+    </g>
+  </g>
+  <g fill="#315e50">
+    <path d="M5 341q4-48 12-69 7 28 9 69zm25 14q3-43 11-63 8 26 9 63zm29 1q4-37 10-53 7 22 8 53zm48-5q4-30 9-44 6 18 7 44z"/>
+  </g>
+  <path d="M0 404q83-40 157-35 53 4 113 51l78 60H0Z" fill="#355f55"/>
+  <path d="M0 435q92-45 164-37 47 7 107 52l43 30H0Z" fill="#254e47"/>
+  <g fill="#fff0d4" stroke="#f8dfb8" stroke-width="1.5">
+    <path d="m496 342 10-41 17 41z"/><path d="m494 307-5 35h-18z"/><path d="M468 345h61l-11 7h-40z" fill="#ad6b57"/>
+  </g>
+  <path d="M147 88q65-46 152-26t133 4" fill="none" stroke="#fff0d1" stroke-width="2" stroke-dasharray="4 7" opacity=".95"/>
+  <path d="m425 58 16 6-14 8 3-7z" fill="#fff1d2"/>
+  <g fill="none" stroke="#775f57" stroke-width="1.8" stroke-linecap="round"><path d="M631 125q6-5 12 0 5-6 11-4M664 114q4-3 8 0 4-4 8-3"/></g>
+  <path fill="url(#grain)" d="M0 0h760v480H0z" opacity=".48"/>
+</svg>

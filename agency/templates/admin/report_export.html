@@ -2,19 +2,35 @@
 {% block content %}
 <div id="content-main">
   <h1>Экспорт данных в XLSX</h1>
-  <p>Выберите таблицу, затем отметьте столбцы, которые нужно включить в отчёт.</p>
+  <p>Отметьте таблицы и поля. Каждая выбранная таблица появится на отдельном листе Excel.</p>
   {% if error %}<p class="errornote">{{ error }}</p>{% endif %}
-  <form method="get" style="margin:1rem 0">
-    <label for="model">Таблица</label>
-    <select id="model" name="model" onchange="this.form.submit()">
-      {% for key, option in models.items %}<option value="{{ key }}" {% if selected_model == key %}selected{% endif %}>{{ option.0 }}</option>{% endfor %}
-    </select>
-  </form>
-  <form method="post">{% csrf_token %}<input type="hidden" name="model" value="{{ selected_model }}"><input type="hidden" name="export" value="1">
-    <fieldset style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem;padding:1rem;margin:1rem 0">
-      {% for field in fields %}<label><input type="checkbox" name="fields" value="{{ field.name }}" checked> {{ field.verbose_name|capfirst }}</label>{% endfor %}
-    </fieldset>
+  <form method="post" id="report-form">
+    {% csrf_token %}
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:20px 0">
+      {% for table in tables %}
+      <fieldset class="module" style="padding:14px">
+        <h2><label><input type="checkbox" name="tables" value="{{ table.key }}" {% if table.selected %}checked{% endif %}> {{ table.label }}</label></h2>
+        <div class="report-fields" style="display:grid;gap:8px;margin-top:12px">
+          {% for field in table.fields %}
+          <label><input type="checkbox" name="fields_{{ table.key }}" value="{{ field.name }}" {% if field.checked %}checked{% endif %}> {{ field.label }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      {% endfor %}
+    </div>
     <button type="submit" class="default">Скачать XLSX</button>
   </form>
 </div>
+<script>
+  // Fields stay visible without JavaScript, and are disabled for unselected tables when available.
+  document.querySelectorAll('#report-form fieldset').forEach(section => {
+    const table = section.querySelector('[name="tables"]');
+    const sync = () => {
+      section.querySelectorAll('.report-fields input').forEach(field => { field.disabled = !table.checked; });
+      section.querySelector('.report-fields').style.opacity = table.checked ? '1' : '.55';
+    };
+    table.addEventListener('change', sync);
+    sync();
+  });
+</script>
 {% endblock %}

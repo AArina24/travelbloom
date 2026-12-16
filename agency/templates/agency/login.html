@@ -1,7 +1,25 @@
+{% load static %}
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Вход · TravelBloom</title>
-<style>*{box-sizing:border-box}body{margin:0;padding:1rem;background:linear-gradient(145deg,#fff0f5,#ffe4ed);color:#7a4b5c;font:16px 'Segoe UI',system-ui,sans-serif}.box{max-width:520px;margin:6vh auto;background:#fff9fc;border:1px solid #ffe0f0;border-radius:2rem;padding:2rem;box-shadow:0 20px 40px #ff69b426}h1{color:#ba2c73}.field{width:100%;padding:.75rem 1rem;margin:.3rem 0 1rem;border:1px solid #ffc0d9;border-radius:1rem;font:inherit}label{font-weight:600}button{background:#ff85b3;color:#fff;border:0;border-radius:2rem;padding:.75rem 1.2rem;font-weight:700;cursor:pointer}a{color:#ba2c73}.errorlist{color:#9e2448}</style></head>
-<body><main class="box"><a href="/">← На главную</a><h1>Войти в TravelBloom</h1><p>Войдите, чтобы отправлять и просматривать бронирования.</p>
-{% if form.errors %}<p role="alert">Неверное имя пользователя или пароль. Попробуйте ещё раз.</p>{% endif %}
-<form method="post">{% csrf_token %}<label for="id_username">Имя пользователя</label>{{ form.username }}<label for="id_password">Пароль</label>{{ form.password }}<input type="hidden" name="next" value="{{ next }}"><button type="submit">Войти</button></form>
-<p>Нет аккаунта? <a href="{% url 'register' %}">Зарегистрироваться</a></p></main><script>document.querySelectorAll('input').forEach(el=>el.classList.add('field'));</script></body></html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход · TravelBloom</title>
+  <link rel="stylesheet" href="{% static 'agency/css/site.css' %}">
+</head>
+<body>
+  <main class="auth-shell">
+    <a class="text-action" href="/">← TravelBloom</a>
+    <h1>Войти</h1>
+    <p>Войдите, чтобы бронировать туры и просматривать свои заявки.</p>
+    {% if form.errors %}<p class="errorlist" role="alert">Неверное имя пользователя или пароль.</p>{% endif %}
+    <form method="post">
+      {% csrf_token %}
+      <label for="{{ form.username.id_for_label }}">Имя пользователя</label>{{ form.username }}
+      <label for="{{ form.password.id_for_label }}">Пароль</label>{{ form.password }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="button" type="submit">Войти</button>
+    </form>
+    <p>Нет аккаунта? <a class="text-action" href="{% url 'register' %}">Зарегистрироваться</a></p>
+  </main>
+</body>
+</html>
