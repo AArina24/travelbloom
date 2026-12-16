@@ -32,31 +32,35 @@ class TravelAdminSite(admin.AdminSite):
             if model_admin.has_view_or_change_permission(request)
         }
         cards = []
-        # Only show counts and links for models the administrator can view.
+        # Link to lists and creation forms only when the user has permission.
         for model, label in (
             (User, "Пользователи"), (Destination, "Направления"),
             (Tour, "Туры"), (Booking, "Бронирования"),
         ):
-            if model not in visible:
+            model_admin = self._registry[model]
+            can_view = model in visible
+            can_add = model_admin.has_add_permission(request)
+            if not (can_view or can_add):
                 continue
             opts = model._meta
+            name = f"admin:{opts.app_label}_{opts.model_name}"
             cards.append({
                 "label": label,
-                "count": model.objects.count(),
-                "url": reverse(f"admin:{opts.app_label}_{opts.model_name}_changelist"),
-                "new_count": Booking.objects.filter(status="new").count() if model is Booking else None,
+                "count": model.objects.count() if can_view else None,
+                "url": reverse(name + "_changelist") if can_view else None,
+                "add_url": reverse(name + "_add") if can_add else None,
             })
         recent_bookings = []
         if Booking in visible:
             recent_bookings = [
                 {"record": booking, "url": reverse("admin:agency_booking_change", args=[booking.pk])}
-                for booking in Booking.objects.select_related("customer", "tour").order_by("-created_at")[:5]
+                for booking in Booking.objects.select_related("customer", "tour").order_by("-created_at")[:3]
             ]
         recent_users = []
         if User in visible:
             recent_users = [
                 {"record": user, "url": reverse("admin:auth_user_change", args=[user.pk])}
-                for user in User.objects.order_by("-date_joined")[:5]
+                for user in User.objects.order_by("-date_joined")[:3]
             ]
         context.update({
             "dashboard_cards": cards, "recent_bookings": recent_bookings,

@@ -5,17 +5,19 @@
 {% block content %}
 <div class="travel-dashboard">
   <div class="dashboard-intro">
-    <div><p class="dashboard-kicker">TravelBloom</p><h1>Обзор агентства</h1></div>
-    {% if report_url %}<a class="dashboard-report" href="{{ report_url }}">Сформировать отчёт XLSX</a>{% endif %}
+    <h1>Обзор агентства</h1>
+    {% if report_url %}<a class="dashboard-report" href="{{ report_url }}">Отчёт XLSX</a>{% endif %}
   </div>
 
   {% if dashboard_cards %}
-  <section aria-label="Сводка" class="dashboard-cards">
+  <section aria-label="Разделы" class="dashboard-cards">
     {% for card in dashboard_cards %}
-    <a class="dashboard-card" href="{{ card.url }}">
-      <span>{{ card.label }}</span><strong>{{ card.count }}</strong>
-      {% if card.new_count != None %}<small>Новых заявок · {{ card.new_count }}</small>{% endif %}
-    </a>
+    <div class="dashboard-card">
+      {% if card.url %}
+      <a class="dashboard-card-main" href="{{ card.url }}"><strong>{{ card.label }}</strong><span>Записей · {{ card.count }}</span></a>
+      {% else %}<strong>{{ card.label }}</strong>{% endif %}
+      {% if card.add_url %}<a class="dashboard-add" href="{{ card.add_url }}">+ Добавить</a>{% endif %}
+    </div>
     {% endfor %}
   </section>
   {% endif %}
@@ -24,40 +26,23 @@
     {% if show_users %}
     <section class="dashboard-panel">
       <h2>Последние регистрации</h2>
-      <div class="dashboard-scroll">
-      <table>
-        <thead><tr><th>Пользователь</th><th>Email</th><th>Дата</th></tr></thead>
-        <tbody>
+      <ul class="dashboard-list">
         {% for item in recent_users %}
-          <tr><td><a href="{{ item.url }}">{{ item.record.username }}</a></td><td>{{ item.record.email|default:"—" }}</td><td>{{ item.record.date_joined|date:"d.m.Y" }}</td></tr>
-        {% empty %}<tr><td colspan="3">Пользователей пока нет.</td></tr>{% endfor %}
-        </tbody>
-      </table>
-      </div>
+        <li><a href="{{ item.url }}">{{ item.record.username }}</a><small>{{ item.record.email|default:"Без email" }} · {{ item.record.date_joined|date:"d.m.Y" }}</small></li>
+        {% empty %}<li>Пользователей пока нет.</li>{% endfor %}
+      </ul>
     </section>
     {% endif %}
     {% if show_bookings %}
     <section class="dashboard-panel">
       <h2>Последние бронирования</h2>
-      <div class="dashboard-scroll">
-      <table>
-        <thead><tr><th>Заявка</th><th>Клиент</th><th>Статус</th></tr></thead>
-        <tbody>
+      <ul class="dashboard-list">
         {% for item in recent_bookings %}
-          <tr><td><a href="{{ item.url }}">№{{ item.record.pk }}</a><br>{{ item.record.tour.title }}</td><td>{{ item.record.customer.username }}</td><td>{{ item.record.get_status_display }}</td></tr>
-        {% empty %}<tr><td colspan="3">Бронирований пока нет.</td></tr>{% endfor %}
-        </tbody>
-      </table>
-      </div>
+        <li><a href="{{ item.url }}">№{{ item.record.pk }} · {{ item.record.tour.title }}</a><small>{{ item.record.customer.username }} · {{ item.record.get_status_display }}</small></li>
+        {% empty %}<li>Бронирований пока нет.</li>{% endfor %}
+      </ul>
     </section>
     {% endif %}
   </div>
-
-  <section class="dashboard-management">
-    <h2>Управление данными</h2>
-    <div class="dashboard-apps">
-      {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
-    </div>
-  </section>
 </div>
 {% endblock %}

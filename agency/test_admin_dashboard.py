@@ -28,7 +28,7 @@ class AdminDashboardTests(TestCase):
         self.assertContains(response, "Последние регистрации")
         self.assertContains(response, "traveler@example.com")
         self.assertContains(response, "Последние бронирования")
-        self.assertContains(response, "Сформировать отчёт XLSX")
+        self.assertContains(response, "Отчёт XLSX")
         self.assertEqual(self.client.get("/admin/auth/user/").status_code, 200)
         self.assertEqual(self.client.get("/admin/reports/").status_code, 200)
 
