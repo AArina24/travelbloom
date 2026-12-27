@@ -54,7 +54,7 @@ class TravelAdminSite(admin.AdminSite):
         if Booking in visible:
             recent_bookings = [
                 {"record": booking, "url": reverse("admin:agency_booking_change", args=[booking.pk])}
-                for booking in Booking.objects.select_related("customer", "tour").order_by("-created_at")[:3]
+                for booking in Booking.objects.select_related("customer", "tour", "hotel").order_by("-created_at")[:3]
             ]
         recent_users = []
         if User in visible:
