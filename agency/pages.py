@@ -6,7 +6,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from .forms import BookingForm, RegistrationForm
-from .models import Booking, Destination, Tour
+from .models import Booking, Destination, Hotel, Tour
 
 
 # Для новых направлений фотография необязательна.
@@ -37,10 +37,18 @@ def home(request):
     if ordering not in {"price", "-price", "start_date", "-start_date", "title"}:
         ordering = "start_date"
     tours = tours.order_by(ordering)
+    hotels_by_destination = {}
+    for hotel in Hotel.objects.select_related("destination").order_by("nightly_rate", "name"):
+        hotels_by_destination.setdefault(hotel.destination_id, []).append(hotel)
+
     cards = []
     for tour in tours:
         photo = TOUR_PHOTOS.get(tour.title) or CITY_PHOTOS.get(tour.destination.city)
-        cards.append({"tour": tour, "photo": f"agency/images/photos/{photo}.webp" if photo else None})
+        cards.append({
+            "tour": tour,
+            "photo": f"agency/images/photos/{photo}.webp" if photo else None,
+            "hotels": hotels_by_destination.get(tour.destination_id, []),
+        })
     # Калькулятор использует весь каталог, даже если включён фильтр.
     calculator_tours = Tour.objects.select_related("destination").order_by("start_date", "title")
     return render(request, "agency/index.html", {
@@ -48,7 +56,7 @@ def home(request):
         "destinations": Destination.objects.order_by("country", "city"),
         "calculator_tours": calculator_tours,
         "my_bookings": Booking.objects.filter(customer=request.user).select_related(
-            "tour", "tour__destination"
+            "tour", "tour__destination", "hotel"
         ) if request.user.is_authenticated else [],
     })
 
