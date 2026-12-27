@@ -35,5 +35,5 @@ class AdminReportTests(TestCase):
         self.assertEqual(workbook.sheetnames, ["Туры"])
         rows = list(workbook["Туры"].values)
         self.assertEqual(rows[0], ("Название", "Цена за человека"))
-        self.assertEqual(rows[1], ("Весна в Токио", 900))
+        self.assertEqual(rows[1], ("Весна в Токио", "900.00"))
         self.assertNotIn("Пароль", rows[0])
