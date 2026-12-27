@@ -33,6 +33,14 @@ class ViewAndBookingTests(TestCase):
         self.client.force_login(self.admin)
         self.assertEqual(self.client.get("/admin/").status_code, 200)
 
+    def test_booking_form_displays_date_hotel_nights_and_transport(self):
+        self.client.force_login(self.user)
+        response = self.client.get("/")
+        self.assertContains(response, 'name="check_in_date"')
+        self.assertContains(response, 'name="nights"')
+        self.assertContains(response, "Римский двор")
+        self.assertContains(response, "Без транспорта")
+
     def test_booking_full_cycle_and_owner_isolation(self):
         before = Booking.objects.count()
         self.client.force_login(self.user)
