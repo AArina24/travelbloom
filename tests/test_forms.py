@@ -67,4 +67,4 @@ class FormTests(TestCase):
             "username": "traveler", "password": "wrong-password",
         })
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Пожалуйста, введите правильные имя пользователя и пароль")
+        self.assertContains(response, "Неверное имя пользователя или пароль.")
