@@ -1,7 +1,7 @@
 from datetime import date
 
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.test.utils import CaptureQueriesContext
 from django.db import connection
 from rest_framework.test import APIClient
@@ -22,6 +22,12 @@ class ViewAndBookingTests(TestCase):
             destination=self.destination, title="Рим весной", start_date=date(2027, 5, 1),
             end_date=date(2027, 5, 8), price=600,
         )
+
+    @override_settings(DEBUG=False)
+    def test_unknown_url_returns_custom_404(self):
+        response = self.client.get("/missing-travelbloom-page/")
+        self.assertEqual(response.status_code, 404)
+        self.assertContains(response, "Страница не найдена", status_code=404)
 
     def test_guest_user_and_admin_access(self):
         self.assertEqual(self.client.get("/").status_code, 200)
