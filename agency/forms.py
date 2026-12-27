@@ -1,6 +1,7 @@
 from django import forms
 from django.contrib.auth import get_user_model
-from django.contrib.auth.forms import UserCreationForm\nfrom datetime import timedelta
+from django.contrib.auth.forms import UserCreationForm
+from datetime import timedelta
 
 from .models import Booking, Hotel, Tour
 
