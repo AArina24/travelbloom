@@ -5,11 +5,11 @@ from rest_framework.permissions import AllowAny
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 from agency.admin import site
-from agency.views import BookingViewSet, DestinationViewSet, RegistrationAPIView, StatisticsAPIView, TourViewSet
+from agency.views import BookingViewSet, DestinationViewSet, HotelViewSet, RegistrationAPIView, StatisticsAPIView, TourViewSet
 
 # Роутер создаёт адреса для методов API.
 router = DefaultRouter()
-router.register("destinations", DestinationViewSet)
+router.register("destinations", DestinationViewSet)\nrouter.register("hotels", HotelViewSet)
 router.register("tours", TourViewSet, basename="tour")
 router.register("bookings", BookingViewSet, basename="booking")
 
