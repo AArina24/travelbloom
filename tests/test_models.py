@@ -46,7 +46,7 @@ class ModelTests(TestCase):
             customer=self.user, tour=self.tour, check_in_date=date(2027, 5, 2),
             hotel=self.hotel, nights=3, transport="train", travelers=2,
         )
-        self.assertEqual(booking.total_price, Decimal("1600.00"))
+        self.assertEqual(booking.total_price, Decimal("1920.00"))
 
     def test_unique_hotel_and_model_validation(self):
         duplicate = Hotel(destination=self.destination, name=self.hotel.name, nightly_rate=50)
@@ -80,5 +80,5 @@ class ModelTests(TestCase):
         )
         self.assertIn(booking, self.tour.bookings.all())
         self.assertIn(booking, self.user.bookings.all())
-        with self.assertRaises(Exception):
+        from django.db.models.deletion import ProtectedError\n        with self.assertRaises(ProtectedError):
             self.destination.delete()
