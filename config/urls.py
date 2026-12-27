@@ -9,7 +9,8 @@ from agency.views import BookingViewSet, DestinationViewSet, HotelViewSet, Regis
 
 # Роутер создаёт адреса для методов API.
 router = DefaultRouter()
-router.register("destinations", DestinationViewSet)\nrouter.register("hotels", HotelViewSet)
+router.register("destinations", DestinationViewSet)
+router.register("hotels", HotelViewSet)
 router.register("tours", TourViewSet, basename="tour")
 router.register("bookings", BookingViewSet, basename="booking")
 
