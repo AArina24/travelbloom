@@ -115,6 +115,59 @@ function initCalculator() {
   setNights();
 }
 
+function initBookingForms() {
+  const formatMoney = new Intl.NumberFormat("ru-RU", {
+    style: "currency", currency: "EUR", maximumFractionDigits: 0
+  });
+
+  document.querySelectorAll(".booking-form").forEach(form => {
+    const date = form.querySelector('[name="check_in_date"]');
+    const nights = form.querySelector('[name="nights"]');
+    const hotel = form.querySelector('[name="hotel"]');
+    const transport = form.querySelector('[name="transport"]');
+    const travelers = form.querySelector('[name="travelers"]');
+    const total = form.querySelector("[data-booking-total]");
+    const tourPrice = Number(form.dataset.tourPrice) || 0;
+
+    function updateNightsLimit() {
+      const remainingDays = (Date.parse(form.dataset.end) - Date.parse(date.value)) / 86400000;
+      const maximum = Number.isFinite(remainingDays) ? Math.min(30, Math.max(0, Math.floor(remainingDays))) : 0;
+      const hasHotel = Boolean(hotel.value);
+      nights.readOnly = !hasHotel;
+      nights.min = hasHotel ? "1" : "0";
+      nights.max = String(maximum);
+      if (!hasHotel) {
+        nights.value = "0";
+      } else {
+        nights.value = String(Math.max(1, Math.min(maximum || 1, Number(nights.value) || 1)));
+      }
+    }
+
+    function updateTotal() {
+      const people = Math.max(1, Math.min(20, Number.parseInt(travelers.value, 10) || 1));
+      const nightsCount = hotel.value ? Math.max(1, Number.parseInt(nights.value, 10) || 1) : 0;
+      const hotelRate = Number(hotel.selectedOptions[0]?.dataset.rate) || 0;
+      const transportRate = Number(transport.selectedOptions[0]?.dataset.price) || 0;
+      total.textContent = formatMoney.format((tourPrice + hotelRate * nightsCount + transportRate) * people);
+    }
+
+    date.addEventListener("change", () => {
+      if (!date.value) date.value = form.dataset.start;
+      updateNightsLimit();
+      updateTotal();
+    });
+    hotel.addEventListener("change", () => {
+      updateNightsLimit();
+      updateTotal();
+    });
+    nights.addEventListener("input", updateTotal);
+    travelers.addEventListener("input", updateTotal);
+    transport.addEventListener("change", updateTotal);
+    updateNightsLimit();
+    updateTotal();
+  });
+}
+
 function barChart(containerId, detailId, labels, values, formatValue, fixedMax) {
   const container = document.getElementById(containerId);
   const detail = document.getElementById(detailId);
@@ -235,6 +288,7 @@ function initTourList() {
 
 document.addEventListener("DOMContentLoaded", () => {
   initAtlas();
+  initBookingForms();
   initCalculator();
   initCharts();
   initTourList();
