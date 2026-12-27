@@ -101,7 +101,6 @@
           <div class="tour-content">
             <p class="card-location">{{ card.tour.destination.city }}, {{ card.tour.destination.country }}</p>
             <h3>{{ card.tour.title }}</h3>
-            <p class="tour-date">{{ card.tour.start_date|date:"d.m.Y" }} – {{ card.tour.end_date|date:"d.m.Y" }}</p>
             <p class="tour-description">{{ card.tour.description|truncatechars:105 }}</p>
             <div class="tour-meta"><span class="rating">★ {{ card.tour.destination.rating }}/10</span><strong>{{ card.tour.price|floatformat:0 }} € <small>/ чел.</small></strong></div>
             {% if user.is_authenticated %}
