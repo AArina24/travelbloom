@@ -8,7 +8,7 @@ from django.test import Client, TestCase
 from openpyxl import load_workbook
 from rest_framework.test import APIClient
 
-from .models import Booking, Destination, TimestampedModel, Tour
+from .models import Booking, Destination, Hotel, TimestampedModel, Tour
 
 User = get_user_model()
 
@@ -20,6 +20,7 @@ class TravelBloomTests(TestCase):
         self.other = User.objects.create_user(username="other", password="TravelPass2027!")
         self.staff = User.objects.create_superuser(username="staff", email="staff@example.com", password="TravelPass2027!")
         self.destination = Destination.objects.create(city="Париж", country="Франция", rating=9.2)
+        self.hotel = Hotel.objects.create(destination=self.destination, name="Отель Париж", nightly_rate=85, rating=9)
         self.tour = Tour.objects.create(
             destination=self.destination, title="Париж весной", price=700,
             start_date=date(2027, 4, 1), end_date=date(2027, 4, 8),
@@ -60,10 +61,10 @@ class TravelBloomTests(TestCase):
         self.assertIn("access", token.data)
         self.assertEqual(api.post("/api/bookings/", {"tour": self.tour.pk, "travelers": 1}, format="json").status_code, 401)
         api.credentials(HTTP_AUTHORIZATION="Bearer " + token.data["access"])
-        self.assertEqual(api.post("/api/bookings/", {"tour": self.tour.pk, "travelers": 2}, format="json").status_code, 201)
+        self.assertEqual(api.post("/api/bookings/", {"tour": self.tour.pk, "check_in_date": "2027-04-02", "nights": 3, "hotel": self.hotel.pk, "transport": "train", "travelers": 2}, format="json").status_code, 201)
 
     def test_booking_ownership_and_cancellation(self):
-        booking = Booking.objects.create(customer=self.user, tour=self.tour, travelers=2)
+        booking = Booking.objects.create(customer=self.user, tour=self.tour, travelers=2, check_in_date=self.tour.start_date)
         self.client.force_login(self.other)
         self.assertEqual(self.client.post(f"/bookings/{booking.pk}/cancel/").status_code, 404)
         api = APIClient()
@@ -83,8 +84,8 @@ class TravelBloomTests(TestCase):
 
     # Отменённые заявки не участвуют в статистике.
     def test_statistics_exclude_cancelled(self):
-        Booking.objects.create(customer=self.user, tour=self.tour, travelers=1, status="confirmed")
-        Booking.objects.create(customer=self.other, tour=self.tour, travelers=1, status="cancelled")
+        Booking.objects.create(customer=self.user, tour=self.tour, travelers=1, check_in_date=self.tour.start_date, status="confirmed")
+        Booking.objects.create(customer=self.other, tour=self.tour, travelers=1, check_in_date=self.tour.start_date, status="cancelled")
         data = self.client.get("/api/stats/").json()
         self.assertEqual(data["popularity"], [1])
         self.assertEqual(data["season_counts"], [1, 0, 0, 0])
