@@ -97,3 +97,8 @@ def cancel_booking(request, booking_id):
     booking.save(update_fields=["status", "updated_at"])
     messages.success(request, "Заявка отменена.")
     return redirect("home")
+
+  
+# Показываем дружелюбную страницу для неизвестного адреса в production.
+def page_not_found(request, exception):
+    return render(request, "agency/404.html", status=404)
