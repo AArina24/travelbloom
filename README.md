@@ -60,10 +60,10 @@ docker compose exec web python manage.py seed_showcase --password "ChooseYourPas
 
 ~~~bash
 docker compose exec web python manage.py check
-docker compose exec web python manage.py test agency
+docker compose exec web python manage.py test
 ~~~
 
-Тесты проверяют регистрацию, хранение паролей, JWT, права доступа, поиск, статистику, экспорт XLSX и защиту форм. Интерфейс адаптируется под телефон, планшет и компьютер. Иллюстрации и диаграммы работают без внешних CDN.
+Автоматические тесты запускаются командой `python manage.py test`; подробный состав проверок и ручной чек-лист находятся в `TESTING.md`. GitHub Actions также запускает `manage.py check` и все тесты на SQLite. Интерфейс адаптируется под телефон, планшет и компьютер. Иллюстрации и диаграммы работают без внешних CDN.
 
 ## Безопасность
 
