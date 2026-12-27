@@ -3,7 +3,7 @@ from decimal import Decimal
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
-from django.test import TestCase
+from django.test import TestCase\nfrom django.db.models.deletion import ProtectedError
 
 from agency.models import Booking, Destination, Hotel, TimestampedModel, Tour
 
