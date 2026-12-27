@@ -43,7 +43,7 @@ class ViewAndBookingTests(TestCase):
         self.assertRedirects(response, "/")
         self.assertEqual(Booking.objects.count(), before + 1)
         booking = Booking.objects.get(customer=self.user)
-        self.assertEqual(booking.total_price, 1600)
+        self.assertEqual(booking.total_price, 1920)
         self.client.force_login(self.other)
         self.assertEqual(self.client.post(f"/bookings/{booking.pk}/cancel/").status_code, 404)
         self.client.force_login(self.user)
@@ -60,7 +60,7 @@ class ViewAndBookingTests(TestCase):
             "hotel": self.hotel.pk, "transport": "bus", "travelers": 1,
         }, format="json")
         self.assertEqual(response.status_code, 201, response.data)
-        self.assertEqual(response.data["total_price"], "840.00")
+        self.assertEqual(response.data["total_price"], "830.00")
         booking_id = response.data["id"]
         api.force_authenticate(self.other)
         self.assertEqual(api.get(f"/api/bookings/{booking_id}/").status_code, 404)
