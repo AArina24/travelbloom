@@ -26,3 +26,5 @@ urlpatterns = [
     path("api/docs/", SpectacularSwaggerView.as_view(url_name="schema", permission_classes=[AllowAny]), name="swagger"),
     path("api/", include(router.urls)),
 ]
+
+handler404 = "agency.pages.page_not_found"
