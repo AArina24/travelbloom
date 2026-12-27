@@ -4,8 +4,8 @@ from rest_framework import generics, status, viewsets
 from rest_framework.permissions import SAFE_METHODS, AllowAny, BasePermission, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-from .models import Booking, Destination, Tour
-from .serializers import BookingSerializer, DestinationSerializer, RegistrationSerializer, TourSerializer
+from .models import Booking, Destination, Hotel, Tour
+from .serializers import BookingSerializer, DestinationSerializer, HotelSerializer, RegistrationSerializer, TourSerializer
 
 
 class RegistrationAPIView(generics.CreateAPIView):
@@ -33,6 +33,11 @@ class CatalogViewSet(viewsets.ModelViewSet):
 class DestinationViewSet(CatalogViewSet):
     queryset = Destination.objects.all()
     serializer_class = DestinationSerializer
+
+
+class HotelViewSet(CatalogViewSet):
+    queryset = Hotel.objects.select_related("destination").all()
+    serializer_class = HotelSerializer
 
 
 class TourViewSet(CatalogViewSet):
