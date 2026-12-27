@@ -3,7 +3,9 @@ from decimal import Decimal
 
 from django.contrib.auth import get_user_model
 from django.core.exceptions import ValidationError
-from django.test import TestCase\nfrom django.db.models.deletion import ProtectedError
+from django.test import TestCase
+from django.db.models.deletion import ProtectedError
+from django.db.models.deletion import ProtectedError
 
 from agency.models import Booking, Destination, Hotel, TimestampedModel, Tour
 
@@ -80,5 +82,6 @@ class ModelTests(TestCase):
         )
         self.assertIn(booking, self.tour.bookings.all())
         self.assertIn(booking, self.user.bookings.all())
-        from django.db.models.deletion import ProtectedError\n        with self.assertRaises(ProtectedError):
+        from django.db.models.deletion import ProtectedError
+        with self.assertRaises(ProtectedError):
             self.destination.delete()
