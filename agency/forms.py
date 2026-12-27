@@ -25,7 +25,8 @@ class BookingForm(forms.ModelForm):
         widget=forms.DateInput(attrs={"type": "date"}),
     )
     nights = forms.IntegerField(label="Ночей в отеле", min_value=0, max_value=30, initial=0)
-    travelers = forms.IntegerField(label="Туристов", min_value=1, max_value=20, initial=1)\n    hotel = forms.ModelChoiceField(
+    travelers = forms.IntegerField(label="Туристов", min_value=1, max_value=20, initial=1)
+    hotel = forms.ModelChoiceField(
         queryset=Hotel.objects.none(), required=False, empty_label="Без отеля",
         label="Отель",
     )
