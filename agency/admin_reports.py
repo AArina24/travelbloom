@@ -8,12 +8,13 @@ from django.http import HttpResponse
 from django.shortcuts import render
 from openpyxl import Workbook
 
-from .models import Booking, Destination, Tour
+from .models import Booking, Destination, Hotel, Tour
 
 User = get_user_model()
 REPORT_MODELS = {
     "destinations": ("Направления", Destination),
     "tours": ("Туры", Tour),
+    "hotels": ("Отели", Hotel),
     "bookings": ("Бронирования", Booking),
     "users": ("Пользователи", User),
 }
