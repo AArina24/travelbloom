@@ -19,7 +19,7 @@ class AdminDashboardTests(TestCase):
             destination=self.destination, title="Париж", price=100,
             start_date=date(2027, 4, 1), end_date=date(2027, 4, 5),
         )
-        self.booking = Booking.objects.create(customer=self.customer, tour=self.tour, travelers=2)
+        self.booking = Booking.objects.create(customer=self.customer, tour=self.tour, travelers=2, check_in_date=self.tour.start_date)
 
     def test_dashboard_and_user_management(self):
         self.client.force_login(self.manager)
