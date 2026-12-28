@@ -12,6 +12,7 @@ User = get_user_model()
 
 
 class ModelTests(TestCase):
+    # Готовим связанные модели для каждого теста.
     def setUp(self):
         self.user = User.objects.create_user(username="model_user", password="StrongPass2027!")
         self.destination = Destination.objects.create(city="Рим", country="Италия", rating=9)
@@ -23,6 +24,7 @@ class ModelTests(TestCase):
             end_date=date(2027, 5, 8), price=Decimal("600.00"),
         )
 
+    # Проверяем сохранение связанных моделей и заполнение дат.
     def test_related_models_save_and_timestamps_are_set(self):
         booking = Booking.objects.create(
             customer=self.user, tour=self.tour, check_in_date=date(2027, 5, 2),
@@ -35,6 +37,7 @@ class ModelTests(TestCase):
             self.assertIsNotNone(record.updated_at)
         self.assertTrue(TimestampedModel._meta.abstract)
 
+    # Проверяем, что updated_at меняется после сохранения правки.
     def test_updated_at_changes_after_save(self):
         old_time = self.tour.updated_at
         self.tour.title = "Рим за неделю"
@@ -42,6 +45,7 @@ class ModelTests(TestCase):
         self.tour.refresh_from_db()
         self.assertGreaterEqual(self.tour.updated_at, old_time)
 
+    # Проверяем расчёт полной стоимости бронирования.
     def test_booking_total_includes_tour_hotel_and_transport(self):
         booking = Booking.objects.create(
             customer=self.user, tour=self.tour, check_in_date=date(2027, 5, 2),
@@ -49,6 +53,7 @@ class ModelTests(TestCase):
         )
         self.assertEqual(booking.total_price, Decimal("1920.00"))
 
+    # Проверяем уникальность отеля и валидацию модели.
     def test_unique_hotel_and_model_validation(self):
         duplicate = Hotel(destination=self.destination, name=self.hotel.name, nightly_rate=50)
         with self.assertRaises(ValidationError):
@@ -60,6 +65,7 @@ class ModelTests(TestCase):
         with self.assertRaises(ValidationError):
             invalid_tour.full_clean()
 
+    # Проверяем валидацию направления отеля и дат проживания.
     def test_booking_rejects_mismatched_destination_and_tour_dates(self):
         other_destination = Destination.objects.create(city="Париж", country="Франция", rating=9)
         other_hotel = Hotel.objects.create(destination=other_destination, name="Отель", nightly_rate=50)
@@ -75,6 +81,7 @@ class ModelTests(TestCase):
         with self.assertRaises(ValidationError):
             booking.full_clean()
 
+    # Проверяем обратные связи и защиту связанных записей от удаления.
     def test_cascade_and_protect_relationships(self):
         booking = Booking.objects.create(
             customer=self.user, tour=self.tour, check_in_date=self.tour.start_date, travelers=1,
