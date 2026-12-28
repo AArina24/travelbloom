@@ -72,10 +72,12 @@ class TravelBloomTests(TestCase):
                 self.assertIsNotNone(instance.created_at)
                 self.assertIsNotNone(instance.updated_at)
 
+        old_created_at = self.tour.created_at
         old_updated_at = self.tour.updated_at
         self.tour.title = "Обновлённый тур"
         self.tour.save()
         self.tour.refresh_from_db()
+        self.assertEqual(self.tour.created_at, old_created_at)
         self.assertGreater(self.tour.updated_at, old_updated_at)
 
     # Проверяем уникальность и ограничения моделей через полную модельную валидацию.
