@@ -2,6 +2,7 @@ from datetime import date
 from io import BytesIO
 
 from django.contrib.auth import get_user_model
+from django.core.exceptions import ValidationError
 from django.contrib.staticfiles import finders
 from django.core.management import call_command
 from django.test import Client, TestCase
@@ -25,6 +26,112 @@ class TravelBloomTests(TestCase):
             destination=self.destination, title="Париж весной", price=700,
             start_date=date(2027, 4, 1), end_date=date(2027, 4, 8),
         )
+
+    # Проверяем явное сохранение всех предметных моделей и работу связей ForeignKey.
+    def test_models_are_saved_and_foreign_keys_work(self):
+        booking = Booking.objects.create(
+            customer=self.user,
+            tour=self.tour,
+            check_in_date=self.tour.start_date,
+            hotel=self.hotel,
+            nights=2,
+            travelers=2,
+        )
+
+        saved_models = [
+            (Destination, self.destination),
+            (Hotel, self.hotel),
+            (Tour, self.tour),
+            (Booking, booking),
+        ]
+        for model, instance in saved_models:
+            with self.subTest(model=model.__name__):
+                self.assertTrue(model.objects.filter(pk=instance.pk).exists())
+
+        self.assertEqual(self.hotel.destination_id, self.destination.pk)
+        self.assertEqual(self.tour.destination_id, self.destination.pk)
+        self.assertEqual(booking.tour_id, self.tour.pk)
+        self.assertEqual(booking.customer_id, self.user.pk)
+        self.assertEqual(booking.hotel_id, self.hotel.pk)
+        self.assertEqual(self.destination.tours.get(pk=self.tour.pk), self.tour)
+        self.assertEqual(self.tour.bookings.get(pk=booking.pk), booking)
+
+    # Проверяем заполнение дат у моделей и обновление updated_at при сохранении изменений.
+    def test_model_timestamps_are_created_and_updated(self):
+        booking = Booking.objects.create(
+            customer=self.user,
+            tour=self.tour,
+            check_in_date=self.tour.start_date,
+            travelers=1,
+        )
+        self.assertTrue(TimestampedModel._meta.abstract)
+
+        timestamped_objects = [self.destination, self.hotel, self.tour, booking]
+        for instance in timestamped_objects:
+            with self.subTest(model=instance.__class__.__name__):
+                self.assertIsNotNone(instance.created_at)
+                self.assertIsNotNone(instance.updated_at)
+
+        old_updated_at = self.tour.updated_at
+        self.tour.title = "Обновлённый тур"
+        self.tour.save()
+        self.tour.refresh_from_db()
+        self.assertGreater(self.tour.updated_at, old_updated_at)
+
+    # Проверяем уникальность и ограничения моделей через полную модельную валидацию.
+    def test_model_validation_and_constraints(self):
+        invalid_objects = [
+            (
+                "повтор направления",
+                Destination(city="Париж", country="Франция", rating=9),
+            ),
+            (
+                "недопустимый рейтинг направления",
+                Destination(city="Рим", country="Италия", rating=10.1),
+            ),
+            (
+                "повтор отеля в направлении",
+                Hotel(destination=self.destination, name="Отель Париж", nightly_rate=90),
+            ),
+            (
+                "нулевая цена отеля",
+                Hotel(destination=self.destination, name="Другой отель", nightly_rate=0),
+            ),
+            (
+                "нулевая цена тура",
+                Tour(
+                    destination=self.destination,
+                    title="Тур без цены",
+                    price=0,
+                    start_date=date(2027, 4, 1),
+                    end_date=date(2027, 4, 8),
+                ),
+            ),
+            (
+                "неверный период тура",
+                Tour(
+                    destination=self.destination,
+                    title="Тур с неверными датами",
+                    price=100,
+                    start_date=date(2027, 4, 8),
+                    end_date=date(2027, 4, 1),
+                ),
+            ),
+            (
+                "недопустимое количество туристов",
+                Booking(
+                    customer=self.user,
+                    tour=self.tour,
+                    check_in_date=self.tour.start_date,
+                    travelers=0,
+                ),
+            ),
+        ]
+
+        for case_name, instance in invalid_objects:
+            with self.subTest(case=case_name):
+                with self.assertRaises(ValidationError):
+                    instance.full_clean()
 
     def test_public_pages_and_assets(self):
         for url in ["/", "/login/", "/register/", "/api/tours/", "/api/destinations/", "/api/stats/", "/api/docs/"]:
