@@ -53,4 +53,4 @@ docker compose exec web python manage.py test
 
 ## Где находятся тесты
 
-Тесты находятся в приложении `agency`, в файлах `tests.py` и `test_admin_dashboard.py`. Django находит и запускает их командой `python manage.py test`.
+Основные автоматические тесты находятся в папке `tests/`: `test_models.py`, `test_forms.py`, `test_views.py` и `test_admin_reports.py`. Дополнительные сценарии расположены в `agency/tests.py` и `agency/test_admin_dashboard.py`. Django находит их командой `python manage.py test`.
