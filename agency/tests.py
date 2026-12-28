@@ -16,6 +16,7 @@ User = get_user_model()
 
 # Проверяем основные сценарии сайта и API на тестовой базе.
 class TravelBloomTests(TestCase):
+    # Создаём пользователей и основные объекты для тестовых сценариев.
     def setUp(self):
         self.user = User.objects.create_user(username="traveler", email="traveler@example.com", password="TravelPass2027!")
         self.other = User.objects.create_user(username="other", password="TravelPass2027!")
@@ -135,6 +136,7 @@ class TravelBloomTests(TestCase):
                 with self.assertRaises(ValidationError):
                     instance.full_clean()
 
+    # Проверяем публичные страницы, статические файлы и базовые даты моделей.
     def test_public_pages_and_assets(self):
         for url in ["/", "/login/", "/register/", "/api/tours/", "/api/destinations/", "/api/stats/", "/api/docs/"]:
             with self.subTest(url=url):
@@ -146,6 +148,7 @@ class TravelBloomTests(TestCase):
         self.assertIsNotNone(self.tour.created_at)
         self.assertIsNotNone(self.tour.updated_at)
 
+    # Проверяем регистрацию, вход и хеширование пароля.
     def test_registration_login_and_password_hash(self):
         response = self.client.post("/register/", {
             "username": "new_user", "email": "new@example.com",
@@ -160,6 +163,7 @@ class TravelBloomTests(TestCase):
             "username": "new_user", "password": "StrongTravel2027!",
         }).status_code, 302)
 
+    # Проверяем регистрацию через API, JWT и авторизацию бронирования.
     def test_api_registration_and_jwt(self):
         api = APIClient()
         self.assertEqual(api.post("/api/register/", {
@@ -172,6 +176,7 @@ class TravelBloomTests(TestCase):
         api.credentials(HTTP_AUTHORIZATION="Bearer " + token.data["access"])
         self.assertEqual(api.post("/api/bookings/", {"tour": self.tour.pk, "check_in_date": "2027-04-02", "nights": 3, "hotel": self.hotel.pk, "transport": "train", "travelers": 2}, format="json").status_code, 201)
 
+    # Проверяем владельца брони и её отмену.
     def test_booking_ownership_and_cancellation(self):
         booking = Booking.objects.create(customer=self.user, tour=self.tour, travelers=2, check_in_date=self.tour.start_date)
         self.client.force_login(self.other)
@@ -184,6 +189,7 @@ class TravelBloomTests(TestCase):
         booking.refresh_from_db()
         self.assertEqual(booking.status, "cancelled")
 
+    # Проверяем поиск, фильтрацию, сортировку и пагинацию туров.
     def test_search_filter_sort_and_pagination(self):
         response = self.client.get("/api/tours/", {"q": "Париж", "destination": self.destination.pk, "ordering": "price"})
         self.assertEqual(response.status_code, 200)
@@ -201,6 +207,7 @@ class TravelBloomTests(TestCase):
         self.assertEqual(data["season_percent"], [100, 0, 0, 0])
         self.assertEqual(data["prices"], [700])
 
+    # Проверяем выбранные таблицы XLSX и безопасные ячейки.
     def test_admin_export_multiple_tables_and_safe_cells(self):
         Destination.objects.create(city="=1+1", country="Тест", rating=8)
         self.assertEqual(self.client.get("/admin/reports/").status_code, 302)
@@ -215,6 +222,7 @@ class TravelBloomTests(TestCase):
         self.assertIn("'=1+1", [cell.value for row in workbook["Направления"] for cell in row])
         self.assertNotIn("Пароль", [cell.value for cell in workbook["Пользователи"][1]])
 
+    # Проверяем CSRF-защиту и экранирование HTML.
     def test_csrf_and_html_escaping(self):
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.user)
@@ -225,6 +233,7 @@ class TravelBloomTests(TestCase):
         self.assertNotIn('<script>alert("x")</script>', html)
         self.assertIn("&lt;script&gt;", html)
 
+    # Проверяем, что повторный запуск демоданных не создаёт дубликаты.
     def test_demo_seed_is_repeatable(self):
         call_command("seed_demo", verbosity=0)
         call_command("seed_showcase", password="Travel2027!", verbosity=0)
