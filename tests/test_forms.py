@@ -10,6 +10,7 @@ User = get_user_model()
 
 
 class FormTests(TestCase):
+    # Создаём направления, тур и отели для проверки форм.
     def setUp(self):
         self.destination = Destination.objects.create(city="Рим", country="Италия", rating=9)
         self.other_destination = Destination.objects.create(city="Париж", country="Франция", rating=9)
@@ -20,6 +21,7 @@ class FormTests(TestCase):
         self.hotel = Hotel.objects.create(destination=self.destination, name="Римский двор", nightly_rate=80)
         self.other_hotel = Hotel.objects.create(destination=self.other_destination, name="Парижский дом", nightly_rate=90)
 
+    # Собираем корректные данные бронирования для формы.
     def booking_data(self, **overrides):
         data = {
             "tour": self.tour.pk, "check_in_date": "2027-05-02", "nights": "3",
@@ -28,10 +30,12 @@ class FormTests(TestCase):
         data.update(overrides)
         return data
 
+    # Проверяем, что форма бронирования принимает корректные данные.
     def test_booking_form_valid_data(self):
         form = BookingForm(self.booking_data())
         self.assertTrue(form.is_valid(), form.errors)
 
+    # Проверяем ошибки формы при неверной дате, отеле и количестве.
     def test_booking_form_reports_invalid_dates_hotel_and_counts(self):
         cases = [
             ({"check_in_date": "2027-05-09"}, "check_in_date"),
@@ -45,6 +49,7 @@ class FormTests(TestCase):
                 self.assertFalse(form.is_valid())
                 self.assertIn(field, form.errors)
 
+    # Проверяем корректные и некорректные данные регистрации.
     def test_registration_form_valid_and_invalid(self):
         good = RegistrationForm({
             "username": "new_traveler", "email": "new@example.com",
@@ -57,6 +62,7 @@ class FormTests(TestCase):
         self.assertFalse(bad.is_valid())
         self.assertTrue({"email", "password1", "password2"} & set(bad.errors))
 
+    # Проверяем успешный вход и отказ при неверном пароле.
     def test_login_form_accepts_user_and_rejects_wrong_password(self):
         User.objects.create_user(username="traveler", password="StrongPass2027!")
         self.assertEqual(self.client.post("/login/", {
