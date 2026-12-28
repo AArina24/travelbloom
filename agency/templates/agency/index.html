@@ -101,16 +101,62 @@
           <div class="tour-content">
             <p class="card-location">{{ card.tour.destination.city }}, {{ card.tour.destination.country }}</p>
             <h3>{{ card.tour.title }}</h3>
-            <p class="tour-date">{{ card.tour.start_date|date:"d.m.Y" }} – {{ card.tour.end_date|date:"d.m.Y" }}</p>
             <p class="tour-description">{{ card.tour.description|truncatechars:105 }}</p>
             <div class="tour-meta"><span class="rating">★ {{ card.tour.destination.rating }}/10</span><strong>{{ card.tour.price|floatformat:0 }} € <small>/ чел.</small></strong></div>
             {% if user.is_authenticated %}
-            <form class="booking-form" method="post" action="{% url 'create_booking' %}">
-              {% csrf_token %}<input type="hidden" name="tour" value="{{ card.tour.pk }}">
-              <label class="sr-only" for="travelers-{{ card.tour.pk }}">Количество туристов</label>
-              <input id="travelers-{{ card.tour.pk }}" type="number" name="travelers" value="1" min="1" max="20" required>
-              <button class="button" type="submit">Забронировать</button>
-            </form>
+            <details class="booking-details">
+              <summary>Выбрать детали поездки</summary>
+              <form class="booking-form" method="post" action="{% url 'create_booking' %}"
+                    data-start="{{ card.tour.start_date|date:'Y-m-d' }}"
+                    data-end="{{ card.tour.end_date|date:'Y-m-d' }}"
+                    data-tour-price="{{ card.tour.price|unlocalize }}">
+                {% csrf_token %}
+                <input type="hidden" name="tour" value="{{ card.tour.pk }}">
+                <div class="booking-fields">
+                  <div class="field">
+                    <label for="booking-date-{{ card.tour.pk }}">Дата начала поездки</label>
+                    <input id="booking-date-{{ card.tour.pk }}" type="date" name="check_in_date"
+                           min="{{ card.tour.start_date|date:'Y-m-d' }}"
+                           max="{{ card.tour.end_date|date:'Y-m-d' }}"
+                           value="{{ card.tour.start_date|date:'Y-m-d' }}" required>
+                  </div>
+                  <div class="field">
+                    <label for="booking-people-{{ card.tour.pk }}">Туристов</label>
+                    <input id="booking-people-{{ card.tour.pk }}" type="number" name="travelers"
+                           value="1" min="1" max="20" required>
+                  </div>
+                  <div class="field">
+                    <label for="booking-hotel-{{ card.tour.pk }}">Отель</label>
+                    <select id="booking-hotel-{{ card.tour.pk }}" name="hotel">
+                      <option value="" data-rate="0">Без отеля</option>
+                      {% for hotel in card.hotels %}
+                      <option value="{{ hotel.pk }}" data-rate="{{ hotel.nightly_rate|unlocalize }}">
+                        {{ hotel.name }} · {{ hotel.nightly_rate|floatformat:0 }} € / ночь
+                      </option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="booking-nights-{{ card.tour.pk }}">Ночей в отеле</label>
+                    <input id="booking-nights-{{ card.tour.pk }}" type="number" name="nights"
+                           value="0" min="0" max="30" required>
+                  </div>
+                  <div class="field wide">
+                    <label for="booking-transport-{{ card.tour.pk }}">Транспорт</label>
+                    <select id="booking-transport-{{ card.tour.pk }}" name="transport">
+                      <option value="none" data-price="0">Без транспорта</option>
+                      <option value="bus" data-price="70">Автобус · 70 € с человека</option>
+                      <option value="train" data-price="120">Поезд · 120 € с человека</option>
+                      <option value="plane" data-price="250">Самолёт · 250 € с человека</option>
+                    </select>
+                  </div>
+                </div>
+                <p class="booking-estimate" aria-live="polite">
+                  Примерная стоимость: <strong data-booking-total>—</strong>
+                </p>
+                <button class="button" type="submit">Отправить заявку</button>
+              </form>
+            </details>
             {% else %}
             <a class="button button-outline card-action" href="{% url 'login' %}?next=/">Войти для бронирования <span aria-hidden="true">→</span></a>
             {% endif %}
@@ -131,7 +177,7 @@
       <div class="booking-list">
         {% for booking in my_bookings %}
         <article class="booking-row">
-          <div><p class="tour-date">Заявка №{{ booking.pk }} · {{ booking.created_at|date:"d.m.Y" }}</p><h3>{{ booking.tour.title }}</h3><p>{{ booking.travelers }} турист(ов) · {{ booking.total_price|floatformat:0 }} €</p></div>
+          <div><p class="tour-date">Заявка №{{ booking.pk }} · {{ booking.created_at|date:"d.m.Y" }}</p><h3>{{ booking.tour.title }}</h3><p>{{ booking.travelers }} турист(ов) · {{ booking.check_in_date|date:"d.m.Y" }}</p><p>{% if booking.hotel %}{{ booking.hotel.name }}, {{ booking.nights }} ночей{% else %}Без отеля{% endif %} · {{ booking.get_transport_display }}</p><p>Итого {{ booking.total_price|floatformat:0 }} €</p></div>
           <span class="status-chip">{{ booking.get_status_display }}</span>
           {% if booking.status == 'new' %}<form method="post" action="{% url 'cancel_booking' booking.pk %}">{% csrf_token %}<button class="button button-outline button-small" type="submit">Отменить заявку</button></form>{% endif %}
         </article>

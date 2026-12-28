@@ -2,7 +2,7 @@ from datetime import date
 
 from django.core.management.base import BaseCommand
 
-from agency.models import Destination, Tour
+from agency.models import Destination, Hotel, Tour
 
 # Повторный запуск сохраняет существующие записи.
 DESTINATIONS = [
@@ -40,6 +40,14 @@ class Command(BaseCommand):
                 country=country, city=city, defaults={"rating": rating}
             )
             destinations[city] = destination
+        for city, destination in destinations.items():
+            for name, nightly_rate, rating in [
+                ("Городской уют", 45, 8.3), ("Цветущий бутик", 85, 9.0), ("Садовый отель", 150, 9.4),
+            ]:
+                Hotel.objects.get_or_create(
+                    destination=destination, name=name,
+                    defaults={"nightly_rate": nightly_rate, "rating": rating},
+                )
         created_count = 0
         for city, title, description, start, end, price in TOURS:
             tour, created = Tour.objects.get_or_create(

@@ -61,7 +61,7 @@ class Command(BaseCommand):
                 raise CommandError(f"У {username} уже другой пароль. Учётная запись не изменена.")
             for title, travelers, status in bookings:
                 _, created = Booking.objects.get_or_create(
-                    customer=user, tour=tours[title], defaults={"travelers": travelers, "status": status}
+                    customer=user, tour=tours[title], defaults={"travelers": travelers, "status": status, "check_in_date": tours[title].start_date}
                 )
                 booking_count += int(created)
         self.stdout.write(self.style.SUCCESS(

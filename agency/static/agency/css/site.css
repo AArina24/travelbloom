@@ -424,3 +424,21 @@ select { padding-right: 26px; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Форма бронирования с выбранными параметрами поездки. */
+.booking-details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+.booking-details summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+.booking-form { display: grid; gap: 12px; margin-top: 12px; }
+.booking-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.booking-fields .field { min-width: 0; }
+.booking-fields .field.wide { grid-column: 1 / -1; }
+.booking-fields input, .booking-fields select { min-height: 40px; font-size: 14px; }
+.booking-estimate { margin: 0; padding: 9px 11px; border-radius: 10px; background: var(--soft); color: var(--muted); font-size: 14px; }
+.booking-estimate strong { color: var(--accent); }
+.booking-form > .button { width: 100%; }
+.booking-row p { margin: 5px 0; color: var(--muted); font-size: 14px; }
+@media (max-width: 410px) {
+  .booking-fields { grid-template-columns: 1fr; }
+  .booking-fields .field.wide { grid-column: auto; }
+}

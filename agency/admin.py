@@ -4,7 +4,7 @@ from django.contrib.auth.admin import UserAdmin
 from django.urls import path, reverse
 
 from .admin_reports import export_report
-from .models import Booking, Destination, Tour
+from .models import Booking, Destination, Hotel, Tour
 
 User = get_user_model()
 
@@ -35,7 +35,7 @@ class TravelAdminSite(admin.AdminSite):
         # Показываем разделы с учётом прав администратора.
         for model, label in (
             (User, "Пользователи"), (Destination, "Направления"),
-            (Tour, "Туры"), (Booking, "Бронирования"),
+            (Tour, "Туры"), (Hotel, "Отели"), (Booking, "Бронирования"),
         ):
             model_admin = self._registry[model]
             can_view = model in visible
@@ -54,7 +54,7 @@ class TravelAdminSite(admin.AdminSite):
         if Booking in visible:
             recent_bookings = [
                 {"record": booking, "url": reverse("admin:agency_booking_change", args=[booking.pk])}
-                for booking in Booking.objects.select_related("customer", "tour").order_by("-created_at")[:3]
+                for booking in Booking.objects.select_related("customer", "tour", "hotel").order_by("-created_at")[:3]
             ]
         recent_users = []
         if User in visible:
@@ -97,9 +97,16 @@ class TourAdmin(admin.ModelAdmin):
     search_fields = ("title", "destination__city", "destination__country")
 
 
+@admin.register(Hotel, site=site)
+class HotelAdmin(admin.ModelAdmin):
+    list_display = ("name", "destination", "nightly_rate", "rating", "updated_at")
+    list_filter = ("destination__country",)
+    search_fields = ("name", "destination__city", "destination__country")
+
+
 @admin.register(Booking, site=site)
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ("id", "customer", "tour", "travelers", "status", "created_at", "updated_at")
+    list_display = ("id", "customer", "tour", "check_in_date", "hotel", "nights", "transport", "travelers", "status", "updated_at")
     list_filter = ("status", "created_at")
-    search_fields = ("customer__username", "tour__title", "tour__destination__city")
+    search_fields = ("customer__username", "tour__title", "tour__destination__city", "hotel__name")
     readonly_fields = ("created_at", "updated_at")
