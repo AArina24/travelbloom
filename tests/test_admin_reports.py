@@ -11,6 +11,7 @@ User = get_user_model()
 
 
 class AdminReportTests(TestCase):
+    # Создаём администратора, направление и тур для проверки отчёта.
     def setUp(self):
         self.admin = User.objects.create_superuser(username="report_admin", password="StrongPass2027!")
         self.destination = Destination.objects.create(city="Токио", country="Япония", rating=9.5)
@@ -19,10 +20,12 @@ class AdminReportTests(TestCase):
             end_date=date(2027, 3, 8), price=900,
         )
 
+    # Проверяем, что гость не может выгрузить отчёт.
     def test_guest_cannot_export_report(self):
         response = self.client.post("/admin/reports/", {"tables": ["tours"], "fields_tours": ["title"]})
         self.assertEqual(response.status_code, 302)
 
+    # Проверяем состав и содержимое выбранного XLSX-отчёта.
     def test_report_contains_only_selected_tables_and_columns(self):
         self.client.force_login(self.admin)
         response = self.client.post("/admin/reports/", {
