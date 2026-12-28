@@ -10,6 +10,7 @@ User = get_user_model()
 
 
 class AdminDashboardTests(TestCase):
+    # Создаём администратора, клиента, тур и бронь для тестов панели.
     def setUp(self):
         # Вход в тестах выполняется через force_login.
         self.manager = User.objects.create_superuser(username="manager", email="manager@example.com", password=None)
@@ -21,6 +22,7 @@ class AdminDashboardTests(TestCase):
         )
         self.booking = Booking.objects.create(customer=self.customer, tour=self.tour, travelers=2, check_in_date=self.tour.start_date)
 
+    # Проверяем содержимое админ-панели и доступ администратора.
     def test_dashboard_and_user_management(self):
         self.client.force_login(self.manager)
         response = self.client.get("/admin/")
@@ -32,6 +34,7 @@ class AdminDashboardTests(TestCase):
         self.assertEqual(self.client.get("/admin/auth/user/").status_code, 200)
         self.assertEqual(self.client.get("/admin/reports/").status_code, 200)
 
+    # Проверяем ограничения сотрудника с частичным разрешением.
     def test_staff_only_sees_and_exports_permitted_tables(self):
         staff = User.objects.create_user(username="staff", is_staff=True)
         staff.user_permissions.add(Permission.objects.get(codename="view_destination"))
@@ -46,6 +49,7 @@ class AdminDashboardTests(TestCase):
             "tables": ["users"], "fields_users": ["username"],
         }).status_code, 403)
 
+    # Проверяем запрет отчёта для сотрудника без разрешения.
     def test_staff_without_permissions_cannot_export(self):
         staff = User.objects.create_user(username="staff", is_staff=True)
         self.client.force_login(staff)
