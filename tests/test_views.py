@@ -12,6 +12,7 @@ User = get_user_model()
 
 
 class ViewAndBookingTests(TestCase):
+    # Перед каждым тестом создаём пользователей, направление, отель и тур.
     def setUp(self):
         self.user = User.objects.create_user(username="traveler", password="StrongPass2027!")
         self.other = User.objects.create_user(username="other", password="StrongPass2027!")
@@ -23,12 +24,14 @@ class ViewAndBookingTests(TestCase):
             end_date=date(2027, 5, 8), price=600,
         )
 
+    # Проверяем, что при выключенном DEBUG неизвестный адрес показывает нашу страницу 404.
     @override_settings(DEBUG=False)
     def test_unknown_url_returns_custom_404(self):
         response = self.client.get("/missing-travelbloom-page/")
         self.assertEqual(response.status_code, 404)
         self.assertContains(response, "Страница не найдена", status_code=404)
 
+    # Проверяем доступ гостя, обычного пользователя и администратора к закрытым разделам.
     def test_guest_user_and_admin_access(self):
         self.assertEqual(self.client.get("/").status_code, 200)
         self.assertEqual(self.client.get("/bookings/create/").status_code, 302)
@@ -39,6 +42,7 @@ class ViewAndBookingTests(TestCase):
         self.client.force_login(self.admin)
         self.assertEqual(self.client.get("/admin/").status_code, 200)
 
+    # Проверяем, что форма бронирования содержит дату, отель, ночи и транспорт.
     def test_booking_form_displays_date_hotel_nights_and_transport(self):
         self.client.force_login(self.user)
         response = self.client.get("/")
@@ -47,6 +51,7 @@ class ViewAndBookingTests(TestCase):
         self.assertContains(response, "Римский двор")
         self.assertContains(response, "Без транспорта")
 
+    # Проверяем создание и отмену брони, а также запрет отмены чужой заявки.
     def test_booking_full_cycle_and_owner_isolation(self):
         before = Booking.objects.count()
         self.client.force_login(self.user)
@@ -65,6 +70,7 @@ class ViewAndBookingTests(TestCase):
         booking.refresh_from_db()
         self.assertEqual(booking.status, "cancelled")
 
+    # Проверяем создание брони через API и доступ к ней только владельца или администратора.
     def test_api_booking_and_user_scoping(self):
         api = APIClient()
         self.assertEqual(api.post("/api/bookings/", {}, format="json").status_code, 401)
@@ -81,6 +87,7 @@ class ViewAndBookingTests(TestCase):
         api.force_authenticate(self.admin)
         self.assertEqual(api.get(f"/api/bookings/{booking_id}/").status_code, 200)
 
+    # Проверяем CRUD отелей через API и запрет изменений для обычного пользователя.
     def test_catalog_crud_requires_staff_for_changes(self):
         api = APIClient()
         self.assertEqual(api.get("/api/hotels/").status_code, 200)
@@ -98,6 +105,7 @@ class ViewAndBookingTests(TestCase):
         self.assertEqual(api.patch(f"/api/hotels/{item_id}/", {"nightly_rate": "55"}, format="json").status_code, 200)
         self.assertEqual(api.delete(f"/api/hotels/{item_id}/").status_code, 204)
 
+    # Проверяем обработку SQL-подобного поиска и экранирование HTML-кода.
     def test_search_sql_injection_and_xss_are_handled(self):
         api = APIClient()
         response = api.get("/api/tours/", {"q": "' OR 1=1 --"})
@@ -109,6 +117,7 @@ class ViewAndBookingTests(TestCase):
         self.assertNotIn('<script>alert("x")</script>', html)
         self.assertIn("&lt;script&gt;", html)
 
+    # Проверяем, что список туров не создаёт лишние запросы к базе для направлений.
     def test_tour_list_avoids_n_plus_one_destination_queries(self):
         for number in range(5):
             Tour.objects.create(
